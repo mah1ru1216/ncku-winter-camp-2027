@@ -324,24 +324,18 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* 右欄：高中教師 */}
-              <div className="md:border-l md:border-white/[0.22] md:pl-12 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-baseline justify-between gap-3 mb-3">
-                    <h3 className="text-[20px] sm:text-[22px] font-bold text-[#FFFFFF]">
-                      {REGISTRATION_INFO.teacher.title}
-                    </h3>
-                    <span className="tabular-digits text-[13px] text-[#EFF6FF] font-bold">
-                      {REGISTRATION_INFO.teacher.feeLabel}
-                    </span>
-                  </div>
-                  <p className="text-[15px] text-white/90 leading-[1.8]">
-                    {REGISTRATION_INFO.teacher.description}
-                  </p>
+              <div className="md:border-l md:border-white/[0.22] md:pl-12 flex flex-col justify-start">
+                <div className="flex items-baseline justify-between gap-3 mb-3">
+                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#FFFFFF]">
+                    {REGISTRATION_INFO.teacher.title}
+                  </h3>
+                  <span className="tabular-digits text-[13px] text-[#EFF6FF] font-bold">
+                    {REGISTRATION_INFO.teacher.feeLabel}
+                  </span>
                 </div>
-
-                <div className="mt-7 pt-4 border-t border-white/[0.22] text-[12px] font-medium text-white/80">
-                  TEACHER TRACK · 全程參與或單場次觀摩皆可（報名方式另行公布）
-                </div>
+                <p className="text-[15px] text-white/90 leading-[1.8]">
+                  {REGISTRATION_INFO.teacher.description}
+                </p>
               </div>
             </div>
           </div>

@@ -392,6 +392,52 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+export interface CourseVideo {
+  id: string;
+  code: string;
+  duration: string;
+  title: string;
+  description: string;
+  youtubeId: string;
+  watchUrl: string;
+}
+
+export const YOUTUBE_PLAYLIST_URL =
+  'https://www.youtube.com/playlist?list=PL90rynokwTYTBICGS_4fUpyrceqVJVX_J';
+
+export const COURSE_VIDEOS: CourseVideo[] = [
+  {
+    id: 'video-01',
+    code: '影片 01',
+    duration: '06:51',
+    title: '將數據轉化為決策',
+    description:
+      '如果你是店長，手上有過去一週的銷售數字，明天該進多少貨？從這個問題出發，想想資料能告訴你什麼，還有哪些限制會影響最後的選擇。',
+    youtubeId: 'WKZYWqSI3y0',
+    watchUrl: 'https://www.youtube.com/watch?v=WKZYWqSI3y0',
+  },
+  {
+    id: 'video-02',
+    code: '影片 02',
+    duration: '13:41',
+    title: '供應鏈變遊戲',
+    description:
+      '從零售商到工廠，每個人看見的訂單都不一樣。看影片時，試著選一個角色：如果貨還在路上，新的訂單又來了，該要決定追加訂貨，還是再等一輪？',
+    youtubeId: 'wZdtNhdMTUc',
+    watchUrl: 'https://www.youtube.com/watch?v=wZdtNhdMTUc',
+  },
+  {
+    id: 'video-03',
+    code: '影片 03',
+    duration: '16:01',
+    title: '啤酒遊戲與長鞭效應',
+    description:
+      '顧客只多買幾瓶啤酒，工廠為什麼會接到大筆訂單？留意遊戲中各站的庫存、缺貨和到貨時間，看看需求的小變化如何沿著供應鏈逐步放大。',
+    youtubeId: 'kEXz8L6sWnk',
+    watchUrl: 'https://www.youtube.com/watch?v=kEXz8L6sWnk',
+  },
+];
+
 export const FOOTER_INFO = {
   organizer: {
     name: '國立成功大學工業與資訊管理學系暨資訊管理研究所',
@@ -407,15 +453,11 @@ export const FOOTER_INFO = {
       url: OFFICIAL_LINKS.cge,
     },
   ],
-  socialLinks: [
-    { label: 'Instagram（預留連結）', url: '' },
-    { label: 'Facebook（預留連結）', url: '' },
-  ],
   contact: {
-    personPlaceholder: '[ 營隊聯絡負責人姓名／職稱預留 ]',
-    emailPlaceholder: '[ 聯絡信箱預留：example@ncku.edu.tw ]',
-    phonePlaceholder: '[ 聯絡電話預留：(06) 275-7575 #53100 ]',
+    email: 'AIORcamp.ncku@gmail.com',
+    emailHref: 'mailto:AIORcamp.ncku@gmail.com',
+    instagramHandle: '@AIORcamp.ncku',
+    instagramUrl: 'https://www.instagram.com/aiorcamp.ncku/',
     address: '70101 臺南市東區大學路 1 號（國立成功大學光復校區管理學院）',
-    officeHoursPlaceholder: '週一至週五 09:00–17:00（例假日除外）',
   },
 };

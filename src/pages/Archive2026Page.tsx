@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SubpageHeader } from '../components/SubpageHeader';
+import {
+  COURSE_VIDEOS,
+  YOUTUBE_PLAYLIST_URL,
+  type CourseVideo,
+} from '../data/campData';
 import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface ArchivePhotoSlot {
@@ -19,6 +24,124 @@ const ARCHIVE_2026_PHOTOS: ArchivePhotoSlot[] = [
   { id: 'a06', code: '2026-06', title: '成果發表講評與結業頒獎合照', imageUrl: '' },
 ];
 
+interface VideoEmbedCardProps {
+  video: CourseVideo;
+}
+
+const VideoEmbedCard: React.FC<VideoEmbedCardProps> = ({ video }) => {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [thumbFailed, setThumbFailed] = useState(false);
+
+  const thumbnailUrl = video.youtubeId
+    ? `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`
+    : '';
+  const embedUrl = video.youtubeId
+    ? `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`
+    : '';
+
+  return (
+    <article className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col">
+      {/* 固定 16:9 比例嵌入式影片容器（支援封面點擊後載入 iframe，兼顧效能與站內播放） */}
+      <div className="relative w-full aspect-video bg-[#F1F5F9] border-b border-[#E2E8F0] overflow-hidden">
+        {isPlaying && embedUrl ? (
+          <iframe
+            src={embedUrl}
+            title={`${video.code}：${video.title}`}
+            className="w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            id={`play-${video.id}`}
+            onClick={() => setIsPlaying(true)}
+            aria-label={`播放 ${video.code}：${video.title}`}
+            className="relative w-full h-full block p-0 m-0 border-0 bg-[#F1F5F9] cursor-pointer group text-left"
+          >
+            {thumbnailUrl && !thumbFailed ? (
+              <>
+                <img
+                  src={thumbnailUrl}
+                  alt={`${video.title} 影片封面`}
+                  onError={() => setThumbFailed(true)}
+                  className="w-full h-full object-cover"
+                />
+                {/* 極輕量暗角僅確保中央播放鈕與時長標籤高對比可讀 */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[#0F172A]/25 group-hover:bg-[#0F172A]/35 transition-colors"
+                />
+              </>
+            ) : (
+              /* 無法載入封面時之素淨工程佔位框 */
+              <div className="w-full h-full p-4 flex items-center justify-center bg-[#F1F5F9]">
+                <div className="w-full h-full rounded-[4px] border border-dashed border-[#94A3B8] flex flex-col items-center justify-center text-center p-4">
+                  <span className="tabular-digits text-[12px] font-bold text-[#475569]">
+                    {video.code} · {video.duration}
+                  </span>
+                  <span className="text-[12px] text-[#64748B] mt-1">
+                    點擊載入嵌入式影片播放器（16:9）
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* 中央極簡實色播放按鈕（無光暈、無彈跳放大） */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span className="w-14 h-10 rounded-[6px] bg-[#1D4ED8] group-hover:bg-[#1E3A8A] text-[#FFFFFF] flex items-center justify-center transition-colors">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <polygon points="7 4 20 12 7 20 7 4" />
+                </svg>
+              </span>
+            </div>
+
+            {/* 右下角等寬數字時長標籤 */}
+            <span className="tabular-digits absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-[4px] bg-[#0F172A]/85 text-[#FFFFFF] text-[11px] font-bold tracking-[0.04em]">
+              {video.duration}
+            </span>
+          </button>
+        )}
+      </div>
+
+      {/* 容器下方乾淨左對齊文字區 */}
+      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between text-left">
+        <div>
+          <div className="tabular-digits text-[12px] font-bold tracking-[0.06em] text-[#1D4ED8]">
+            {video.code}　／　{video.duration}
+          </div>
+          <h3 className="text-[18px] sm:text-[19px] font-bold text-[#0F172A] mt-2 leading-snug">
+            {video.title}
+          </h3>
+          <p className="text-[14px] text-[#334155] leading-[1.8] mt-2.5">
+            {video.description}
+          </p>
+        </div>
+
+        <div className="mt-5 pt-4 border-t border-[#E2E8F0]">
+          <a
+            href={video.watchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            id={`youtube-link-${video.id}`}
+            className="btn-underline text-[13.5px]"
+          >
+            <span>於 YouTube 開啟</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+};
+
 export const Archive2026Page: React.FC = () => {
   const [selectedSlot, setSelectedSlot] = useState<ArchivePhotoSlot | null>(null);
 
@@ -28,12 +151,46 @@ export const Archive2026Page: React.FC = () => {
         code="07"
         englishTitle="ARCHIVE 2026"
         title="2026 營隊介紹"
-        description="上一屆成功大學管理學院營隊活動紀實、課程回顧與現場相簿預留區。"
+        description="上一屆成功大學管理學院營隊課程介紹影片、活動紀實與現場回顧。"
       />
 
-      <div className="swiss-container py-12 sm:py-16 space-y-14 sm:space-y-16">
+      <div className="swiss-container py-12 sm:py-16 space-y-16 sm:space-y-20">
+        {/* 營隊課程介紹影片（3 部獨立嵌入式影片卡片 + 完整播放清單按鈕） */}
+        <section id="course-videos">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center px-2.5 py-1 bg-[#EFF6FF] border-l-[3px] border-[#1D4ED8] text-[12px] font-bold tracking-[0.08em] text-[#1D4ED8] uppercase">
+                COURSE VIDEOS
+              </div>
+              <h2 className="heading-editorial text-[26px] sm:text-[32px] font-bold mt-3 leading-tight">
+                營隊課程介紹影片
+              </h2>
+              <p className="text-[15px] text-[#334155] leading-[1.8] mt-2 max-w-2xl">
+                透過課程精華與介紹影片，快速了解 AI 運籌世代營的學習內容。
+              </p>
+            </div>
+
+            <a
+              href={YOUTUBE_PLAYLIST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="youtube-full-playlist-btn"
+              className="btn-secondary-outline self-start md:self-auto shrink-0"
+            >
+              <span>在 YouTube 觀看完整播放清單 ↗</span>
+            </a>
+          </div>
+
+          {/* 3 張獨立嵌入式影片卡片（桌機 3 欄整齊並排，平板與手機單欄堆疊） */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {COURSE_VIDEOS.map((video) => (
+              <VideoEmbedCard key={video.id} video={video} />
+            ))}
+          </div>
+        </section>
+
         {/* 歷屆摘要數據預留格線 */}
-        <section>
+        <section className="border-t border-[#E2E8F0] pt-12">
           <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B] mb-4">
             OVERVIEW · 2026 活動摘要預留欄
           </div>

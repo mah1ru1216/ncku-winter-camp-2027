@@ -5,7 +5,7 @@
  * 日後維護說明：
  * 1. 修改此檔案中的課表、講者、報名連結或照片路徑，首頁與各獨立子頁將自動同步更新。
  * 2. 欲替換真實照片時，請將圖片放入 `public/images/` 資料夾，並將對應欄位的 `imageUrl` 或 `avatarUrl`
- *    改為 `images/檔名.jpg`（留空字串 `""` 時，系統會自動呈現素淨的工程線框預留框）。
+ *    改為 `'images/檔名.png'`（留空字串 `""` 時，系統會自動呈現素淨的淺灰工程線框預留框）。
  * 3. 當報名正式開放時，只需在 `registration.studentFormUrl` 填入 Google 表單網址，
  *    全站「開啟報名表單 ↗」按鈕即會自動切換為另開新分頁前往外部表單。
  */
@@ -23,7 +23,7 @@ export interface HeroSlide {
   indexLabel: string;
   title: string;
   caption: string;
-  /** 填入真實照片路徑（例如 'images/hero-01.jpg'）；留空則顯示 4:3 素淨虛線預留框 */
+  /** 填入真實照片路徑（例如 'images/hero-01.png'）；留空則顯示 4:3 素淨虛線預留框 */
   imageUrl: string;
 }
 
@@ -72,7 +72,7 @@ export interface SpeakerProfile {
   topic: string;
   shortBio: string;
   extendedNote: string;
-  /** 填入真實 1:1 頭像路徑（例如 'images/speaker-01.jpg'）；留空則顯示 1:1 素淨預留框 */
+  /** 填入真實 1:1 頭像路徑（例如 'images/speaker-01.png'）；留空則顯示 1:1 素淨預留框 */
   avatarUrl: string;
 }
 
@@ -102,9 +102,8 @@ export const SITE_META = {
   heroQuestion: '資源有限，怎麼做出好決定？',
   heroDescription:
     '走進成功大學管理學院，和隊友一起玩供應鏈遊戲、分析決策案例，再用 AI 和運籌學提出自己的解法。',
-  dateBadge: '2027.02.01 — 02.03',
-  /** 校徽圖片路徑（例如 'images/ncku-logo.svg'）；留空則顯示校徽預留方框 */
-  emblemImageUrl: '',
+  /** 左上角成功大學校徽圖片路徑 */
+  emblemImageUrl: 'images/ncku-emblem.png',
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -122,31 +121,24 @@ export const NAV_ITEMS: NavItem[] = [
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-01',
-    indexLabel: '01 / 04',
-    title: '預留區：2026 去年活動照片',
-    caption: '場次紀錄 01｜實驗博弈與課堂互動實況（建議比例 4:3）',
-    imageUrl: '',
+    indexLabel: '01 / 03',
+    title: '2026 營隊活動紀實 01',
+    caption: '專題演講與課堂互動實況｜運籌帷幄，決勝千里',
+    imageUrl: 'images/hero-01.png',
   },
   {
     id: 'slide-02',
-    indexLabel: '02 / 04',
-    title: '預留區：2026 去年活動照片',
-    caption: '場次紀錄 02｜供應鏈啤酒遊戲小組決策模擬（建議比例 4:3）',
-    imageUrl: '',
+    indexLabel: '02 / 03',
+    title: '2026 營隊活動紀實 02',
+    caption: '供應鏈啤酒遊戲小組決策模擬與庫存紀錄',
+    imageUrl: 'images/hero-02.png',
   },
   {
     id: 'slide-03',
-    indexLabel: '03 / 04',
-    title: '預留區：2026 去年活動照片',
-    caption: '場次紀錄 03｜專題講座與跨組討論現場（建議比例 4:3）',
-    imageUrl: '',
-  },
-  {
-    id: 'slide-04',
-    indexLabel: '04 / 04',
-    title: '預留區：2026 去年活動照片',
-    caption: '場次紀錄 04｜小組成果發表與評審講評頒獎（建議比例 4:3）',
-    imageUrl: '',
+    indexLabel: '03 / 03',
+    title: '2026 營隊活動紀實 03',
+    caption: '智慧物流實地參訪與全體學員師長合影',
+    imageUrl: 'images/hero-03.png',
   },
 ];
 
@@ -276,7 +268,7 @@ export const SPEAKERS: SpeakerProfile[] = [
     topic: '演講主題待正式公告',
     shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
     extendedNote: '完整學經歷、研究領域與演講摘要將於正式簡章公布後更新於此區塊。',
-    avatarUrl: '',
+    avatarUrl: 'images/speaker-01.png',
   },
   {
     id: 'speaker-02',
@@ -286,7 +278,7 @@ export const SPEAKERS: SpeakerProfile[] = [
     topic: '演講主題待正式公告',
     shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
     extendedNote: '完整學經歷、研究領域與演講摘要將於正式簡章公布後更新於此區塊。',
-    avatarUrl: '',
+    avatarUrl: 'images/speaker-02.png',
   },
   {
     id: 'speaker-03',
@@ -296,7 +288,7 @@ export const SPEAKERS: SpeakerProfile[] = [
     topic: '運籌學入門簡介 ／ 流量密碼戰 ／ 時空建築師：關鍵時刻',
     shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
     extendedNote: '帶領第一天「運籌學入門簡介」、「流量密碼戰：尋找引爆社群的關鍵」及第二天「時空建築師：關鍵時刻」主題課程。',
-    avatarUrl: '',
+    avatarUrl: 'images/speaker-03.png',
   },
   {
     id: 'speaker-04',
@@ -306,7 +298,7 @@ export const SPEAKERS: SpeakerProfile[] = [
     topic: '供應鏈介紹：啤酒遊戲（名稱暫定）',
     shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
     extendedNote: '帶領第二天下午「供應鏈介紹：啤酒遊戲（名稱暫定）」，引導學員體驗供應鏈長鞭效應與庫存訂貨決策。',
-    avatarUrl: '',
+    avatarUrl: 'images/speaker-04.png',
   },
   {
     id: 'speaker-05',
@@ -316,7 +308,7 @@ export const SPEAKERS: SpeakerProfile[] = [
     topic: '實驗博弈學：猜一猜平均值的 2/3',
     shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
     extendedNote: '帶領第一天下午「實驗博弈學：猜一猜平均值的 2/3」，從互動實驗解析策略推論與群體決策行為。',
-    avatarUrl: '',
+    avatarUrl: 'images/speaker-05.jpg',
   },
 ];
 

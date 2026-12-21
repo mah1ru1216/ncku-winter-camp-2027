@@ -15,14 +15,17 @@ export const SubpageHeader: React.FC<SubpageHeaderProps> = ({
   description,
 }) => {
   return (
-    <section className="w-full border-b border-[#2E333B] bg-[#1A1D21]">
+    <section className="w-full border-b border-[#E2E8F0] bg-[#F4F6F9]">
       <div className="swiss-container py-12 sm:py-16">
-        <div className="flex items-center gap-2 font-mono-tech text-[12px] text-[#8B949E] mb-4">
-          <Link to="/" className="hover:text-[#F4F6F8] transition-colors no-underline text-[#8B949E]">
+        <div className="flex items-center gap-2 font-mono-tech text-[12px] text-[#64748B] mb-4">
+          <Link
+            to="/"
+            className="hover:text-[#1D4ED8] transition-colors no-underline text-[#475569] font-medium"
+          >
             HOME
           </Link>
           <span>/</span>
-          <span className="text-[#3B82F6]">
+          <span className="text-[#1D4ED8] font-semibold">
             {code} · {englishTitle}
           </span>
         </div>
@@ -30,7 +33,7 @@ export const SubpageHeader: React.FC<SubpageHeaderProps> = ({
         <h1 className="heading-editorial text-[30px] sm:text-[40px] font-extrabold leading-tight">
           {title}
         </h1>
-        <p className="text-[15px] sm:text-[16px] text-[#C9D1D9] leading-[1.8] mt-3 max-w-3xl">
+        <p className="text-[15px] sm:text-[16px] text-[#334155] leading-[1.8] mt-3 max-w-3xl">
           {description}
         </p>
       </div>

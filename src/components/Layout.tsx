@@ -24,7 +24,7 @@ export const Layout: React.FC = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#111315] text-[#C9D1D9]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#334155]">
       <NavbarDrawer
         isOpen={drawerOpen}
         onOpen={() => setDrawerOpen(true)}

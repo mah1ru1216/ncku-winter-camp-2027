@@ -9,7 +9,7 @@ export const Footer: React.FC = () => {
         {/* 上半部：左欄主辦單位 ／ 右欄協辦單位 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 pb-10 border-b border-[#E2E8F0]">
           <div>
-            <div className="font-mono-tech text-[11px] tracking-[0.08em] text-[#64748B] uppercase mb-3">
+            <div className="tabular-digits text-[11px] tracking-[0.08em] text-[#64748B] uppercase mb-3">
               ORGANIZER · 主辦單位
             </div>
             <a
@@ -19,14 +19,14 @@ export const Footer: React.FC = () => {
               className="inline-flex items-center gap-1.5 text-[15px] sm:text-[16px] font-semibold text-[#0F172A] border-b border-[#CBD5E1] hover:text-[#1D4ED8] hover:border-[#1D4ED8] pb-0.5 transition-colors no-underline"
             >
               <span>{FOOTER_INFO.organizer.name}</span>
-              <span className="font-mono-tech text-[13px]" aria-hidden="true">
+              <span className="tabular-digits text-[13px]" aria-hidden="true">
                 ↗
               </span>
             </a>
           </div>
 
           <div>
-            <div className="font-mono-tech text-[11px] tracking-[0.08em] text-[#64748B] uppercase mb-3">
+            <div className="tabular-digits text-[11px] tracking-[0.08em] text-[#64748B] uppercase mb-3">
               CO-ORGANIZERS · 協辦單位
             </div>
             <div className="flex flex-col items-start gap-2.5">
@@ -39,7 +39,7 @@ export const Footer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 text-[15px] sm:text-[16px] font-semibold text-[#0F172A] border-b border-[#CBD5E1] hover:text-[#1D4ED8] hover:border-[#1D4ED8] pb-0.5 transition-colors no-underline"
                 >
                   <span>{org.name}</span>
-                  <span className="font-mono-tech text-[13px]" aria-hidden="true">
+                  <span className="tabular-digits text-[13px]" aria-hidden="true">
                     ↗
                   </span>
                 </a>
@@ -52,22 +52,22 @@ export const Footer: React.FC = () => {
         <div className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <div className="font-mono-tech text-[11px] tracking-[0.08em] text-[#64748B] mb-2">
+              <div className="tabular-digits text-[11px] tracking-[0.08em] text-[#64748B] mb-2">
                 CONTACT · 聯絡資訊預留欄
               </div>
               <div className="text-[13px] text-[#334155] space-y-1 leading-relaxed">
                 <div>負責人：{FOOTER_INFO.contact.personPlaceholder}</div>
-                <div className="font-mono-tech text-[12px] text-[#475569]">
+                <div className="tabular-digits text-[12px] text-[#475569]">
                   信箱：{FOOTER_INFO.contact.emailPlaceholder}
                 </div>
-                <div className="font-mono-tech text-[12px] text-[#475569]">
+                <div className="tabular-digits text-[12px] text-[#475569]">
                   電話：{FOOTER_INFO.contact.phonePlaceholder}
                 </div>
               </div>
             </div>
 
             <div>
-              <div className="font-mono-tech text-[11px] tracking-[0.08em] text-[#64748B] mb-2">
+              <div className="tabular-digits text-[11px] tracking-[0.08em] text-[#64748B] mb-2">
                 SOCIAL · 社群連結預留欄
               </div>
               <div className="flex flex-wrap items-center gap-5 text-[13px]">
@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link-editorial font-mono-tech text-[12px]"
+                      className="link-editorial tabular-digits text-[12px]"
                     >
                       {social.label} ↗
                     </a>
@@ -86,7 +86,7 @@ export const Footer: React.FC = () => {
                     <Link
                       key={social.label}
                       to="/contact"
-                      className="link-editorial font-mono-tech text-[12px]"
+                      className="link-editorial tabular-digits text-[12px]"
                     >
                       {social.label} ↗
                     </Link>
@@ -100,7 +100,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5 lg:text-right pr-0 sm:pr-16 lg:pr-16">
-            <div className="font-mono-tech text-[11px] tracking-[0.06em] text-[#475569]">
+            <div className="tabular-digits text-[11px] tracking-[0.06em] text-[#475569]">
               {SITE_META.campCode} · {SITE_META.title}
             </div>
             <div className="text-[12px] text-[#64748B] mt-1">

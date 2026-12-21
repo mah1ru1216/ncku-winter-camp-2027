@@ -18,7 +18,7 @@ export const RegistrationPage: React.FC = () => {
         <section className="bg-[#1E3A8A] text-[#FFFFFF] rounded-[12px] p-6 sm:p-10">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.22]">
             <div>
-              <div className="font-mono-tech text-[11px] tracking-[0.08em] text-[#EFF6FF] uppercase">
+              <div className="tabular-digits text-[11px] tracking-[0.08em] text-[#EFF6FF] uppercase">
                 CURRENT STATUS · 報名開放狀態
               </div>
               <h2 className="text-[24px] sm:text-[30px] font-bold text-[#FFFFFF] tracking-[-0.02em] mt-1.5">
@@ -26,7 +26,7 @@ export const RegistrationPage: React.FC = () => {
               </h2>
             </div>
 
-            <span className="font-mono-tech text-[12px] font-semibold px-3 py-1.5 rounded-[4px] bg-white/10 border border-white/30 text-[#FFFFFF]">
+            <span className="tabular-digits text-[12px] font-semibold px-3 py-1.5 rounded-[4px] bg-white/10 border border-white/30 text-[#FFFFFF]">
               2027.02.01 — 02.03
             </span>
           </div>
@@ -37,7 +37,7 @@ export const RegistrationPage: React.FC = () => {
                 <h3 className="text-[19px] font-bold text-[#FFFFFF]">
                   {REGISTRATION_INFO.student.title}
                 </h3>
-                <span className="font-mono-tech text-[13px] text-[#EFF6FF] font-semibold">
+                <span className="tabular-digits text-[13px] text-[#EFF6FF] font-semibold">
                   {REGISTRATION_INFO.student.feeLabel}
                 </span>
               </div>
@@ -45,22 +45,17 @@ export const RegistrationPage: React.FC = () => {
                 {REGISTRATION_INFO.student.description}
               </p>
 
-              {REGISTRATION_INFO.studentFormUrl ? (
-                <div className="mt-6">
-                  <a
-                    href={REGISTRATION_INFO.studentFormUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-navy-inverse"
-                  >
-                    <span>前往外部報名表單 ↗</span>
-                  </a>
-                </div>
-              ) : (
-                <div className="mt-6 px-4 py-3 rounded-[4px] bg-white/10 border border-white/25 text-[13px] text-white/90">
-                  線上報名表單尚未開放；正式報名起訖日期公告後，將於本頁開放填寫。
-                </div>
-              )}
+              <div className="mt-6">
+                <a
+                  href={REGISTRATION_INFO.studentFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="reg-page-open-form-btn"
+                  className="btn-navy-inverse"
+                >
+                  <span>{REGISTRATION_INFO.student.ctaLabel}</span>
+                </a>
+              </div>
             </div>
 
             <div className="md:border-l md:border-white/[0.22] md:pl-12">
@@ -68,7 +63,7 @@ export const RegistrationPage: React.FC = () => {
                 <h3 className="text-[19px] font-bold text-[#FFFFFF]">
                   {REGISTRATION_INFO.teacher.title}
                 </h3>
-                <span className="font-mono-tech text-[13px] text-[#EFF6FF] font-semibold">
+                <span className="tabular-digits text-[13px] text-[#EFF6FF] font-semibold">
                   {REGISTRATION_INFO.teacher.feeLabel}
                 </span>
               </div>
@@ -98,7 +93,7 @@ export const RegistrationPage: React.FC = () => {
 
         {/* 高中生兩階段報名流程 */}
         <section>
-          <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
+          <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
             PROCESS · 兩階段報名流程
           </div>
           <h2 className="heading-editorial text-[22px] sm:text-[26px] font-bold mb-6">
@@ -108,7 +103,7 @@ export const RegistrationPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 bg-[#F4F6F9] border border-[#E2E8F0] rounded-[6px] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0]">
             {REGISTRATION_INFO.student.stages.map((stage) => (
               <div key={stage.step} className="p-6 sm:p-8">
-                <div className="font-mono-tech text-[12px] text-[#1D4ED8] font-semibold mb-2">
+                <div className="tabular-digits text-[12px] text-[#1D4ED8] font-semibold mb-2">
                   {stage.step}
                 </div>
                 <h3 className="text-[18px] font-bold text-[#0F172A]">{stage.title}</h3>
@@ -120,35 +115,36 @@ export const RegistrationPage: React.FC = () => {
           </div>
         </section>
 
-        {/* 嵌入式表單／外部表單預留框 */}
+        {/* 線上報名表單入口 */}
         <section>
-          <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
-            FORM EMBED · 線上報名表單區
+          <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
+            ONLINE FORM · 線上報名表單
           </div>
           <h2 className="heading-editorial text-[22px] sm:text-[26px] font-bold mb-6">
-            報名表單預留區
+            高中生線上報名表單入口
           </h2>
 
-          {REGISTRATION_INFO.embedFormUrl ? (
-            <div className="w-full rounded-[8px] border border-[#E2E8F0] bg-[#FFFFFF] overflow-hidden">
-              <iframe
-                src={REGISTRATION_INFO.embedFormUrl}
-                title="AI 運籌世代營線上報名表單"
-                className="w-full min-h-[720px] border-0"
-              />
-            </div>
-          ) : (
-            <div className="w-full rounded-[8px] border border-[#E2E8F0] bg-[#F1F5F9] p-6 sm:p-10">
-              <div className="rounded-[4px] border border-dashed border-[#94A3B8] py-14 px-6 text-center">
-                <div className="font-mono-tech text-[13px] font-medium text-[#475569]">
-                  [ 預留區：線上報名表單嵌入框（Google Forms iframe）或外部報名連結 ]
-                </div>
-                <p className="text-[13.5px] text-[#475569] mt-2.5 max-w-xl mx-auto leading-relaxed">
-                  目前報名日期尚待正式公告。日後開放報名時，可於設定檔填入外部表單網址或嵌入連結。
-                </p>
+          <div className="w-full rounded-[8px] border border-[#E2E8F0] bg-[#F4F6F9] p-6 sm:p-10">
+            <div className="rounded-[4px] border border-dashed border-[#94A3B8] py-12 px-6 text-center bg-[#FFFFFF]">
+              <div className="text-[16px] font-bold text-[#0F172A]">
+                國立成功大學 2027 AI 運籌世代營｜線上報名表單
+              </div>
+              <p className="text-[14px] text-[#475569] mt-2.5 max-w-xl mx-auto leading-relaxed">
+                請點擊下方按鈕於新分頁開啟 Google 報名表單填寫初步報名資料。
+              </p>
+              <div className="mt-6">
+                <a
+                  href={REGISTRATION_INFO.studentFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="reg-page-embed-form-btn"
+                  className="btn-signal"
+                >
+                  <span>{REGISTRATION_INFO.student.ctaLabel}</span>
+                </a>
               </div>
             </div>
-          )}
+          </div>
         </section>
 
         {/* 報名前重要須知摘錄 */}
@@ -168,7 +164,7 @@ export const RegistrationPage: React.FC = () => {
                 key={item.id}
                 className="p-5 rounded-[6px] bg-[#F4F6F9] border border-[#E2E8F0]"
               >
-                <div className="font-mono-tech text-[11px] font-semibold text-[#1D4ED8] mb-1.5">
+                <div className="tabular-digits text-[11px] font-semibold text-[#1D4ED8] mb-1.5">
                   {item.code}
                 </div>
                 <h3 className="text-[15px] font-bold text-[#0F172A]">{item.question}</h3>

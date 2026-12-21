@@ -17,7 +17,7 @@ export const ProgramPage: React.FC = () => {
         {/* 報到與餐食重點摘要列 */}
         <div className="grid grid-cols-1 md:grid-cols-3 bg-[#F4F6F9] border border-[#E2E8F0] rounded-[6px] overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0]">
           <div className="p-5">
-            <div className="font-mono-tech text-[11px] font-medium text-[#1D4ED8]">
+            <div className="tabular-digits text-[11px] font-medium text-[#1D4ED8]">
               DAY 01–02 CHECK-IN
             </div>
             <div className="text-[15px] font-bold text-[#0F172A] mt-1">
@@ -29,7 +29,7 @@ export const ProgramPage: React.FC = () => {
           </div>
 
           <div className="p-5">
-            <div className="font-mono-tech text-[11px] font-medium text-[#1D4ED8]">
+            <div className="tabular-digits text-[11px] font-medium text-[#1D4ED8]">
               DAY 03 CHECK-IN
             </div>
             <div className="text-[15px] font-bold text-[#0F172A] mt-1">
@@ -42,7 +42,7 @@ export const ProgramPage: React.FC = () => {
 
           <div className="p-5 flex flex-col justify-between">
             <div>
-              <div className="font-mono-tech text-[11px] font-medium text-[#64748B]">
+              <div className="tabular-digits text-[11px] font-medium text-[#64748B]">
                 BROCHURE / PDF
               </div>
               <div className="text-[15px] font-bold text-[#0F172A] mt-1">

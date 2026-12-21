@@ -6,7 +6,7 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="bg-[#FFFFFF]">
       <SubpageHeader
-        code="09"
+        code="08"
         englishTitle="CONTACT"
         title="聯絡我們"
         description="營隊籌備團隊聯絡管道、主辦與協辦系所連結，以及成功大學光復校區報到交通參考資訊。"
@@ -18,7 +18,7 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-6 space-y-6">
             <div className="bg-[#F4F6F9] border border-[#E2E8F0] rounded-[6px] divide-y divide-[#E2E8F0]">
               <div className="p-6">
-                <div className="font-mono-tech text-[11px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase mb-2">
+                <div className="tabular-digits text-[11px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase mb-2">
                   CAMP COORDINATOR · 營隊聯絡負責人
                 </div>
                 <div className="text-[16px] font-bold text-[#0F172A]">
@@ -30,19 +30,19 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div className="p-6 space-y-2.5">
-                <div className="font-mono-tech text-[11px] tracking-[0.08em] text-[#64748B] uppercase">
+                <div className="tabular-digits text-[11px] tracking-[0.08em] text-[#64748B] uppercase">
                   DIRECT CHANNELS · 信箱與電話預留欄
                 </div>
-                <div className="font-mono-tech text-[13.5px] text-[#334155]">
+                <div className="tabular-digits text-[13.5px] text-[#334155]">
                   EMAIL · {FOOTER_INFO.contact.emailPlaceholder}
                 </div>
-                <div className="font-mono-tech text-[13.5px] text-[#334155]">
+                <div className="tabular-digits text-[13.5px] text-[#334155]">
                   PHONE · {FOOTER_INFO.contact.phonePlaceholder}
                 </div>
               </div>
 
               <div className="p-6 space-y-3">
-                <div className="font-mono-tech text-[11px] tracking-[0.08em] text-[#64748B] uppercase">
+                <div className="tabular-digits text-[11px] tracking-[0.08em] text-[#64748B] uppercase">
                   SOCIAL MEDIA · 官方社群連結預留欄
                 </div>
                 <div className="flex flex-wrap gap-6 text-[14px]">
@@ -60,7 +60,7 @@ export const ContactPage: React.FC = () => {
                     ) : (
                       <span
                         key={social.label}
-                        className="font-mono-tech text-[13px] text-[#475569] border-b border-[#CBD5E1] pb-0.5"
+                        className="tabular-digits text-[13px] text-[#475569] border-b border-[#CBD5E1] pb-0.5"
                       >
                         {social.label}
                       </span>
@@ -73,7 +73,7 @@ export const ContactPage: React.FC = () => {
             {/* 主辦與協辦系所清單 */}
             <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[6px] p-6 space-y-4">
               <div>
-                <div className="font-mono-tech text-[11px] text-[#64748B] mb-1.5">主辦單位</div>
+                <div className="tabular-digits text-[11px] text-[#64748B] mb-1.5">主辦單位</div>
                 <a
                   href={FOOTER_INFO.organizer.url}
                   target="_blank"
@@ -85,7 +85,7 @@ export const ContactPage: React.FC = () => {
               </div>
 
               <div className="border-t border-[#E2E8F0] pt-4">
-                <div className="font-mono-tech text-[11px] text-[#64748B] mb-2">協辦單位</div>
+                <div className="tabular-digits text-[11px] text-[#64748B] mb-2">協辦單位</div>
                 <div className="flex flex-col items-start gap-2">
                   {FOOTER_INFO.coOrganizers.map((org) => (
                     <a
@@ -106,7 +106,7 @@ export const ContactPage: React.FC = () => {
           {/* 右欄：活動地點與校區地圖預留框 */}
           <div className="lg:col-span-6 space-y-6">
             <div className="bg-[#F4F6F9] border border-[#E2E8F0] rounded-[6px] p-6">
-              <div className="font-mono-tech text-[11px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase mb-2">
+              <div className="tabular-digits text-[11px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase mb-2">
                 VENUE &amp; ACCESS · 活動地點與交通指引
               </div>
               <h2 className="text-[19px] font-bold text-[#0F172A]">
@@ -131,7 +131,7 @@ export const ContactPage: React.FC = () => {
             {/* 16:9 校區地圖預留框 */}
             <div className="w-full aspect-[16/9] rounded-[8px] border border-[#E2E8F0] bg-[#F1F5F9] p-4">
               <div className="w-full h-full rounded-[4px] border border-dashed border-[#94A3B8] flex flex-col items-center justify-center text-center p-5">
-                <span className="font-mono-tech text-[12px] sm:text-[13px] text-[#475569]">
+                <span className="tabular-digits text-[12px] sm:text-[13px] text-[#475569]">
                   [ 預留區：成大光復校區與管理學院動線地圖 / 建議比例 16:9 ]
                 </span>
                 <span className="text-[12.5px] text-[#64748B] mt-2">

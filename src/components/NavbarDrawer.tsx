@@ -64,7 +64,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
                   className="w-full h-full object-contain"
                 />
               ) : (
-                <span className="font-mono-tech text-[10px] leading-tight text-[#475569] tracking-wider text-center select-none">
+                <span className="tabular-digits text-[10px] leading-tight text-[#475569] tracking-wider text-center select-none">
                   校徽
                 </span>
               )}
@@ -90,7 +90,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
             aria-controls="site-navigation-drawer"
             className="inline-flex items-center gap-2.5 h-10 px-3.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#F8FAFC] text-[#0F172A] hover:text-[#1D4ED8] transition-colors cursor-pointer group"
           >
-            <span className="font-mono-tech text-[11px] font-medium tracking-[0.08em] text-[#0F172A] group-hover:text-[#1D4ED8] hidden sm:inline">
+            <span className="tabular-digits text-[11px] font-medium tracking-[0.08em] text-[#0F172A] group-hover:text-[#1D4ED8] hidden sm:inline">
               MENU
             </span>
             <svg
@@ -133,8 +133,8 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
         {/* 抽屜頂部標題與深色 ✕ 關閉鈕 */}
         <div className="h-16 sm:h-[72px] px-6 flex items-center justify-between border-b border-[#E2E8F0] bg-[#FFFFFF] shrink-0">
           <div className="flex flex-col">
-            <span className="font-mono-tech text-[11px] tracking-[0.08em] text-[#64748B]">
-              DIRECTORY / 09 PAGES
+            <span className="tabular-digits text-[11px] tracking-[0.08em] text-[#64748B]">
+              DIRECTORY / 08 PAGES
             </span>
             <span className="text-[13px] font-semibold text-[#0F172A] mt-0.5">
               {SITE_META.campCode}
@@ -195,7 +195,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
 
                     <div className="flex items-baseline gap-3.5">
                       <span
-                        className={`font-mono-tech text-[12px] ${
+                        className={`tabular-digits text-[12px] ${
                           isActive ? 'text-[#1D4ED8] font-semibold' : 'text-[#64748B]'
                         }`}
                       >
@@ -207,7 +207,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
                     </div>
 
                     <span
-                      className={`font-mono-tech text-[10px] tracking-[0.06em] ${
+                      className={`tabular-digits text-[10px] tracking-[0.06em] ${
                         isActive ? 'text-[#1D4ED8] font-medium' : 'text-[#64748B]'
                       }`}
                     >
@@ -222,7 +222,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
 
         {/* 抽屜底部活動日期簡註 */}
         <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] shrink-0">
-          <div className="font-mono-tech text-[11px] text-[#475569]">
+          <div className="tabular-digits text-[11px] text-[#475569]">
             DATE · 2027.02.01 (MON) — 02.03 (WED)
           </div>
           <div className="text-[12px] text-[#64748B] mt-1">

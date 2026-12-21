@@ -6,8 +6,6 @@
  * 1. 修改此檔案中的課表、講者、報名連結或照片路徑，首頁與各獨立子頁將自動同步更新。
  * 2. 欲替換真實照片時，請將圖片放入 `public/images/` 資料夾，並將對應欄位的 `imageUrl` 或 `avatarUrl`
  *    改為 `'images/檔名.png'`（留空字串 `""` 時，系統會自動呈現素淨的淺灰工程線框預留框）。
- * 3. 當報名正式開放時，只需在 `registration.studentFormUrl` 填入 Google 表單網址，
- *    全站「開啟報名表單 ↗」按鈕即會自動切換為另開新分頁前往外部表單。
  */
 
 export interface NavItem {
@@ -23,7 +21,7 @@ export interface HeroSlide {
   indexLabel: string;
   title: string;
   caption: string;
-  /** 填入真實照片路徑（例如 'images/hero-01.png'）；留空則顯示 4:3 素淨虛線預留框 */
+  /** 填入真實照片路徑（例如 'images/hero-01.png'）；留空則顯示 4:3 預留框 */
   imageUrl: string;
 }
 
@@ -94,6 +92,14 @@ export interface FaqItem {
   };
 }
 
+export const OFFICIAL_LINKS = {
+  iim: 'https://iim.ncku.edu.tw/',
+  tcm: 'https://tcm.ncku.edu.tw/',
+  cge: 'https://cge.ncku.edu.tw/',
+  registrationForm:
+    'https://docs.google.com/forms/d/e/1FAIpQLScesLp0Bj2fAsqFU3zyROc7m3ONgL_bn9P_-RpHTdYeE4JPvg/viewform?usp=header',
+} as const;
+
 export const SITE_META = {
   campCode: 'NCKU / WINTER CAMP 2027',
   title: 'AI 運籌世代營',
@@ -112,10 +118,9 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'experience', code: '03', label: '營隊內容', path: '/experience', englishLabel: 'EXPERIENCE' },
   { id: 'speakers', code: '04', label: '主講者介紹', path: '/speakers', englishLabel: 'SPEAKERS' },
   { id: 'program', code: '05', label: '時間表', path: '/program', englishLabel: 'PROGRAM' },
-  { id: 'ncku-iim', code: '06', label: '成大工資管', path: '/ncku-iim', englishLabel: 'NCKU IIM' },
-  { id: 'ncku-tcm', code: '07', label: '成大交管', path: '/ncku-tcm', englishLabel: 'NCKU TCM' },
-  { id: 'archive-2026', code: '08', label: '2026 營隊介紹', path: '/archive-2026', englishLabel: 'ARCHIVE 2026' },
-  { id: 'contact', code: '09', label: '聯絡我們', path: '/contact', englishLabel: 'CONTACT' },
+  { id: 'departments', code: '06', label: '成大工資管與交管', path: '/departments', englishLabel: 'IIM & TCM' },
+  { id: 'archive-2026', code: '07', label: '2026 營隊介紹', path: '/archive-2026', englishLabel: 'ARCHIVE 2026' },
+  { id: 'contact', code: '08', label: '聯絡我們', path: '/contact', englishLabel: 'CONTACT' },
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -324,11 +329,7 @@ export const SESSION_LECTURERS: SessionLecturer[] = [
 
 export const REGISTRATION_INFO = {
   statusHeadline: '報名日期待公告',
-  /**
-   * 正式開放報名時，請將下方 `studentFormUrl` 改為實際表單連結（例如 'https://forms.gle/...'）。
-   * 留空字串時，點擊「開啟報名表單 ↗」會導向站內「報名專區」子頁並顯示尚未開放提示。
-   */
-  studentFormUrl: '',
+  studentFormUrl: OFFICIAL_LINKS.registrationForm,
   teacherFormUrl: '',
   embedFormUrl: '',
   student: {
@@ -394,16 +395,16 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const FOOTER_INFO = {
   organizer: {
     name: '國立成功大學工業與資訊管理學系暨資訊管理研究所',
-    url: 'https://www.iim.ncku.edu.tw/',
+    url: OFFICIAL_LINKS.iim,
   },
   coOrganizers: [
     {
       name: '國立成功大學交通管理科學系',
-      url: 'https://www.tcm.ncku.edu.tw/',
+      url: OFFICIAL_LINKS.tcm,
     },
     {
       name: '國立成功大學通識教育中心',
-      url: 'https://cge.ncku.edu.tw/',
+      url: OFFICIAL_LINKS.cge,
     },
   ],
   socialLinks: [

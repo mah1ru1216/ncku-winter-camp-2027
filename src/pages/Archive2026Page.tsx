@@ -25,7 +25,7 @@ export const Archive2026Page: React.FC = () => {
   return (
     <div className="bg-[#FFFFFF]">
       <SubpageHeader
-        code="08"
+        code="07"
         englishTitle="ARCHIVE 2026"
         title="2026 營隊介紹"
         description="上一屆成功大學管理學院營隊活動紀實、課程回顧與現場相簿預留區。"
@@ -34,7 +34,7 @@ export const Archive2026Page: React.FC = () => {
       <div className="swiss-container py-12 sm:py-16 space-y-14 sm:space-y-16">
         {/* 歷屆摘要數據預留格線 */}
         <section>
-          <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B] mb-4">
+          <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B] mb-4">
             OVERVIEW · 2026 活動摘要預留欄
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 bg-[#F4F6F9] border border-[#E2E8F0] rounded-[6px] overflow-hidden divide-x divide-y lg:divide-y-0 divide-[#E2E8F0]">
@@ -46,7 +46,7 @@ export const Archive2026Page: React.FC = () => {
             ].map((stat) => (
               <div key={stat.label} className="p-5 sm:p-6">
                 <div className="text-[12px] text-[#64748B]">{stat.label}</div>
-                <div className="font-mono-tech text-[17px] sm:text-[20px] font-semibold text-[#0F172A] mt-1.5">
+                <div className="tabular-digits text-[17px] sm:text-[20px] font-semibold text-[#0F172A] mt-1.5">
                   {stat.value}
                 </div>
               </div>
@@ -58,14 +58,14 @@ export const Archive2026Page: React.FC = () => {
         <section>
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
-              <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B]">
+              <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B]">
                 PHOTO GALLERY · 4:3 活動相簿預留網格
               </div>
               <h2 className="heading-editorial text-[24px] sm:text-[28px] font-bold mt-1.5">
                 2026 現場紀錄照片
               </h2>
             </div>
-            <span className="font-mono-tech text-[11px] text-[#64748B]">
+            <span className="tabular-digits text-[11px] text-[#64748B]">
               ASPECT-RATIO: 4/3 LOCKED
             </span>
           </div>
@@ -88,14 +88,14 @@ export const Archive2026Page: React.FC = () => {
                       />
                     ) : (
                       <div className="w-full h-full rounded-[4px] border border-dashed border-[#94A3B8] group-hover:border-[#1D4ED8] transition-colors p-4 flex flex-col justify-between">
-                        <div className="flex items-center justify-between font-mono-tech text-[10px] text-[#64748B]">
+                        <div className="flex items-center justify-between tabular-digits text-[10px] text-[#64748B]">
                           <span>{slot.code}</span>
                           <span>4:3</span>
                         </div>
-                        <div className="text-center font-mono-tech text-[12px] text-[#475569]">
+                        <div className="text-center tabular-digits text-[12px] text-[#475569]">
                           [ 2026 活動照片預留 / 4:3 ]
                         </div>
-                        <div className="font-mono-tech text-[10px] text-[#64748B] text-right">
+                        <div className="tabular-digits text-[10px] text-[#64748B] text-right">
                           CLICK TO VIEW
                         </div>
                       </div>
@@ -112,7 +112,7 @@ export const Archive2026Page: React.FC = () => {
 
         {/* 學員與教師回饋預留區 */}
         <section className="border-t border-[#E2E8F0] pt-10">
-          <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
+          <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
             FEEDBACK · 學員與教師回饋預留區
           </div>
           <h2 className="heading-editorial text-[22px] sm:text-[26px] font-bold mb-6">
@@ -121,7 +121,7 @@ export const Archive2026Page: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-6 rounded-[6px] bg-[#F4F6F9] border border-[#E2E8F0]">
-              <div className="font-mono-tech text-[11px] font-semibold text-[#1D4ED8] mb-2">
+              <div className="tabular-digits text-[11px] font-semibold text-[#1D4ED8] mb-2">
                 STUDENT FEEDBACK · 高中生學員回饋預留
               </div>
               <p className="text-[14px] text-[#475569] leading-[1.8]">
@@ -129,7 +129,7 @@ export const Archive2026Page: React.FC = () => {
               </p>
             </div>
             <div className="p-6 rounded-[6px] bg-[#F4F6F9] border border-[#E2E8F0]">
-              <div className="font-mono-tech text-[11px] font-semibold text-[#1D4ED8] mb-2">
+              <div className="tabular-digits text-[11px] font-semibold text-[#1D4ED8] mb-2">
                 TEACHER FEEDBACK · 高中教師觀摩回饋預留
               </div>
               <p className="text-[14px] text-[#475569] leading-[1.8]">
@@ -174,7 +174,7 @@ export const Archive2026Page: React.FC = () => {
                 type="button"
                 onClick={() => setSelectedSlot(null)}
                 aria-label="關閉相簿預覽"
-                className="w-8 h-8 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer font-mono-tech"
+                className="w-8 h-8 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#1D4ED8] cursor-pointer tabular-digits"
               >
                 ✕
               </button>
@@ -188,7 +188,7 @@ export const Archive2026Page: React.FC = () => {
                 />
               ) : (
                 <div className="w-full h-full rounded-[4px] border border-dashed border-[#94A3B8] flex flex-col items-center justify-center text-center p-6">
-                  <span className="font-mono-tech text-[14px] text-[#475569]">
+                  <span className="tabular-digits text-[14px] text-[#475569]">
                     [ 2026 活動照片預留 / 比例 4:3 ]
                   </span>
                   <span className="text-[13px] text-[#64748B] mt-2">{selectedSlot.title}</span>

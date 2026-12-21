@@ -19,7 +19,7 @@ export const SpeakersPage: React.FC = () => {
         <section>
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B]">
+              <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B]">
                 KEYNOTE &amp; FEATURED FACULTY · 五位主講者
               </div>
               <h2 className="heading-editorial text-[24px] sm:text-[30px] font-bold mt-1.5">
@@ -57,14 +57,14 @@ export const SpeakersPage: React.FC = () => {
                         />
                       ) : (
                         <div className="w-full h-full p-3 flex flex-col justify-between">
-                          <div className="flex items-center justify-between font-mono-tech text-[10px] text-[#64748B]">
+                          <div className="flex items-center justify-between tabular-digits text-[10px] text-[#64748B]">
                             <span>0{idx + 1}</span>
                             <span>1:1</span>
                           </div>
-                          <div className="text-center font-mono-tech text-[12px] text-[#475569]">
+                          <div className="text-center tabular-digits text-[12px] text-[#475569]">
                             [ 教授頭像預留 / 1:1 ]
                           </div>
-                          <div className="font-mono-tech text-[10px] text-[#64748B] text-right">
+                          <div className="tabular-digits text-[10px] text-[#64748B] text-right">
                             OBJECT-TOP
                           </div>
                         </div>
@@ -74,7 +74,7 @@ export const SpeakersPage: React.FC = () => {
 
                   {/* 右側詳細履歷與講題預留區 */}
                   <div className="sm:col-span-8 md:col-span-9">
-                    <div className="font-mono-tech text-[11px] font-semibold tracking-[0.08em] text-[#1D4ED8]">
+                    <div className="tabular-digits text-[11px] font-semibold tracking-[0.08em] text-[#1D4ED8]">
                       {speaker.code}
                     </div>
                     <h3 className="text-[22px] sm:text-[25px] font-bold text-[#0F172A] mt-1">
@@ -85,7 +85,7 @@ export const SpeakersPage: React.FC = () => {
                     </div>
 
                     <div className="mt-5 p-4 sm:p-5 rounded-[6px] bg-[#F4F6F9] border border-[#E2E8F0]">
-                      <div className="font-mono-tech text-[10px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase">
+                      <div className="tabular-digits text-[10px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase">
                         LECTURE TOPIC · 演講／授課主題
                       </div>
                       <div className="text-[15px] sm:text-[16px] font-semibold text-[#0F172A] mt-1">
@@ -109,7 +109,7 @@ export const SpeakersPage: React.FC = () => {
         {/* 課表場次授課教師補充列（如第二天 AI 與資管入門簡介：丁顥助理教授） */}
         {SESSION_LECTURERS.length > 0 && (
           <section>
-            <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
+            <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
               SESSION FACULTY · 專題課程師資
             </div>
             <h2 className="heading-editorial text-[20px] sm:text-[24px] font-bold mb-6">
@@ -123,12 +123,12 @@ export const SpeakersPage: React.FC = () => {
                   className="p-5 sm:p-6 rounded-[6px] bg-[#F4F6F9] border border-[#E2E8F0] flex flex-col sm:flex-row gap-5 items-start"
                 >
                   <div className="w-24 aspect-square shrink-0 rounded-[4px] bg-[#F1F5F9] border border-dashed border-[#94A3B8] flex items-center justify-center p-2 text-center">
-                    <span className="font-mono-tech text-[10px] text-[#475569] leading-snug">
+                    <span className="tabular-digits text-[10px] text-[#475569] leading-snug">
                       [ 頭像預留 / 1:1 ]
                     </span>
                   </div>
                   <div>
-                    <div className="font-mono-tech text-[11px] font-semibold text-[#1D4ED8]">
+                    <div className="tabular-digits text-[11px] font-semibold text-[#1D4ED8]">
                       {lecturer.sessionTime}
                     </div>
                     <h3 className="text-[18px] font-bold text-[#0F172A] mt-1">

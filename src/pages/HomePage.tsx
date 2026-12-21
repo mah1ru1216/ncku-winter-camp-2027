@@ -29,38 +29,72 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="bg-[#FFFFFF]">
-      {/* 1. Hero 主視覺區：純白畫布，桌機左右不對稱雙欄，手機上下堆疊 */}
-      <section className="w-full bg-[#FFFFFF]">
-        <div className="swiss-container pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* 左側：文案與主次行動按鈕 */}
+      {/* 1. Hero 主視覺區：極淡冷灰白 #F8FAFC + 40px 工程座標方格底紋（柔和遮罩淡出），桌機約 75vh 垂直置中 */}
+      <section className="relative w-full bg-[#F8FAFC] overflow-hidden border-b border-[#E2E8F0]">
+        {/* 極淡工程座標方格底紋 */}
+        <div
+          aria-hidden="true"
+          className="hero-engineering-grid pointer-events-none absolute inset-0"
+        />
+
+        {/* 右上與右緣極淡工程座標十字記號（不干擾閱讀） */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden lg:block absolute top-8 right-10 text-[#0F172A]/15 text-[18px] font-normal leading-none"
+        >
+          +
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden lg:block absolute bottom-10 right-10 text-[#0F172A]/15 text-[18px] font-normal leading-none"
+        >
+          +
+        </div>
+
+        <div className="relative z-10 swiss-container py-12 sm:py-16 lg:py-16 lg:min-h-[75vh] flex items-center">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* 左側：強化視覺錨點與等高並排按鈕 */}
             <div className="lg:col-span-5">
-              <div className="font-mono-tech text-[12px] sm:text-[13px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase">
+              {/* 小標：#EFF6FF 底色 + 左側 3px 實色 #1D4ED8 豎條 */}
+              <div className="inline-flex items-center px-3 py-1.5 bg-[#EFF6FF] border-l-[3px] border-[#1D4ED8] text-[#1D4ED8] text-[12px] sm:text-[13px] font-bold tracking-[0.08em] tabular-digits uppercase">
                 {SITE_META.campCode}
               </div>
 
-              <h1 className="heading-editorial text-[44px] sm:text-[56px] xl:text-[64px] font-black leading-[1.08] mt-3.5">
+              {/* 主標題：加大份量（桌機 56px–68px、字重 900、行高 1.1、字距 -0.03em） */}
+              <h1 className="text-[46px] sm:text-[58px] lg:text-[62px] xl:text-[68px] font-black text-[#0F172A] leading-[1.1] tracking-[-0.03em] mt-5">
                 <span className="block">{SITE_META.titleLines[0]}</span>
                 <span className="block mt-1">{SITE_META.titleLines[1]}</span>
               </h1>
 
-              <p className="text-[20px] sm:text-[22px] font-bold text-[#334155] tracking-[-0.01em] leading-snug mt-6">
+              {/* 主標題與副標題之間的 48px × 3px 實色 #1D4ED8 短橫線錨點 */}
+              <div
+                aria-hidden="true"
+                className="w-[48px] h-[3px] bg-[#1D4ED8] my-6"
+              />
+
+              {/* 副標題：字重 700，#1E293B */}
+              <p className="text-[20px] sm:text-[22px] font-bold text-[#1E293B] tracking-[-0.01em] leading-snug">
                 {SITE_META.heroQuestion}
               </p>
 
-              <p className="text-[15px] sm:text-[16px] text-[#334155] leading-[1.8] mt-3.5">
+              {/* 內文：#334155，max-width 460px */}
+              <p className="text-[15px] sm:text-[16px] text-[#334155] leading-[1.85] mt-3.5 max-w-[460px]">
                 {SITE_META.heroDescription}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-6">
+              {/* 按鈕並排等高（6px 圓角、padding 14px 28px） */}
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   id="hero-explore-schedule-btn"
                   onClick={scrollToProgram}
-                  className="btn-signal"
+                  className="btn-signal group"
                 >
                   <span>探索三日行程</span>
-                  <span className="font-mono-tech" aria-hidden="true">
+                  <span
+                    className="inline-block transition-transform duration-150 group-hover:translate-y-[2px]"
+                    aria-hidden="true"
+                  >
                     ↓
                   </span>
                 </button>
@@ -68,17 +102,15 @@ export const HomePage: React.FC = () => {
                 <Link
                   to="/registration"
                   id="hero-registration-method-link"
-                  className="btn-underline"
+                  className="btn-secondary-outline"
                 >
                   <span>報名方式</span>
-                  <span className="font-mono-tech" aria-hidden="true">
-                    ↗
-                  </span>
+                  <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             </div>
 
-            {/* 右側：去年活動照片輪播區（4:3 鎖定比例、3 張真實活動照片、無左下角傾斜日期標籤） */}
+            {/* 右側：雙層錯位取景框（4:3 鎖定比例） */}
             <div className="lg:col-span-7">
               <HeroCarouselLightbox />
             </div>
@@ -104,7 +136,7 @@ export const HomePage: React.FC = () => {
                   <div className="text-[12px] text-white/85 font-medium tracking-[0.02em]">
                     {fact.label}
                   </div>
-                  <div className="text-[15px] sm:text-[17px] font-bold text-[#FFFFFF] mt-1.5 leading-snug font-sans">
+                  <div className="tabular-digits text-[15px] sm:text-[17px] font-bold text-[#FFFFFF] mt-1.5 leading-snug">
                     {fact.value}
                   </div>
                 </div>
@@ -118,8 +150,8 @@ export const HomePage: React.FC = () => {
       <section id="experience" className="w-full bg-[#FFFFFF] border-b border-[#E2E8F0]">
         <div className="swiss-container py-16 sm:py-24">
           <div className="mb-10 sm:mb-12">
-            <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B]">
-              <span className="text-[#1D4ED8] font-semibold">01</span> / EXPERIENCE
+            <div className="tabular-digits text-[12px] font-medium tracking-[0.08em] text-[#64748B]">
+              <span className="text-[#1D4ED8] font-bold">01</span> / EXPERIENCE
             </div>
             <h2 className="heading-editorial text-[26px] sm:text-[34px] font-bold mt-2.5 leading-tight">
               同一場遊戲，兩種學習視角
@@ -140,7 +172,7 @@ export const HomePage: React.FC = () => {
                   }`}
                 >
                   <div
-                    className={`font-mono-tech text-[11px] font-medium tracking-[0.08em] mb-2.5 ${
+                    className={`tabular-digits text-[11px] font-bold tracking-[0.08em] mb-2.5 ${
                       isStudent ? 'text-[#1D4ED8]' : 'text-[#64748B]'
                     }`}
                   >
@@ -170,7 +202,7 @@ export const HomePage: React.FC = () => {
                   className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline"
                 >
                   <div className="md:col-span-4">
-                    <div className="font-mono-tech text-[11px] tracking-[0.08em] text-[#64748B] mb-1">
+                    <div className="tabular-digits text-[11px] font-medium tracking-[0.08em] text-[#64748B] mb-1">
                       {row.dateCode}
                     </div>
                     <div className="text-[17px] sm:text-[18px] font-bold text-[#0F172A]">
@@ -192,8 +224,8 @@ export const HomePage: React.FC = () => {
         <div className="swiss-container py-16 sm:py-24">
           <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
-              <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B]">
-                <span className="text-[#1D4ED8] font-semibold">02</span> / PROGRAM
+              <div className="tabular-digits text-[12px] font-medium tracking-[0.08em] text-[#64748B]">
+                <span className="text-[#1D4ED8] font-bold">02</span> / PROGRAM
               </div>
               <h2 className="heading-editorial text-[26px] sm:text-[34px] font-bold mt-2.5 leading-tight">
                 從決策遊戲到成果發表
@@ -205,9 +237,7 @@ export const HomePage: React.FC = () => {
 
             <Link to="/program" className="btn-underline text-[14px] self-start sm:self-auto">
               <span>獨立時間表檢視</span>
-              <span className="font-mono-tech" aria-hidden="true">
-                ↗
-              </span>
+              <span aria-hidden="true">↗</span>
             </Link>
           </div>
 
@@ -220,8 +250,8 @@ export const HomePage: React.FC = () => {
         <div className="swiss-container py-16 sm:py-24">
           <div className="mb-10 sm:mb-12 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B]">
-                <span className="text-[#1D4ED8] font-semibold">03</span> / SPEAKERS
+              <div className="tabular-digits text-[12px] font-medium tracking-[0.08em] text-[#64748B]">
+                <span className="text-[#1D4ED8] font-bold">03</span> / SPEAKERS
               </div>
               <h2 className="heading-editorial text-[26px] sm:text-[34px] font-bold mt-2.5 leading-tight">
                 認識五位主講者
@@ -234,9 +264,7 @@ export const HomePage: React.FC = () => {
               className="btn-underline text-[14px] sm:text-[15px]"
             >
               <span>查看主講者介紹</span>
-              <span className="font-mono-tech" aria-hidden="true">
-                ↗
-              </span>
+              <span aria-hidden="true">↗</span>
             </Link>
           </div>
 
@@ -252,13 +280,13 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. 04 / REGISTRATION — 報名資訊大區塊（實色深海軍藍 #1E3A8A 大圓角重點面板、純白文字、純白反轉按鈕） */}
+      {/* 6. 04 / REGISTRATION — 報名資訊大區塊（實色深海軍藍 #1E3A8A 重點面板、純白文字、純白反轉按鈕連往正式 Google 表單） */}
       <section id="registration" className="w-full bg-[#FFFFFF] border-b border-[#E2E8F0]">
         <div className="swiss-container py-16 sm:py-24">
           <div className="bg-[#1E3A8A] text-[#FFFFFF] rounded-[12px] p-6 sm:p-10 lg:p-12">
             <div className="pb-8 border-b border-white/[0.22]">
-              <div className="font-mono-tech text-[12px] tracking-[0.08em] text-white/80">
-                <span className="text-[#FFFFFF] font-semibold">04</span> / REGISTRATION
+              <div className="tabular-digits text-[12px] font-medium tracking-[0.08em] text-white/80">
+                <span className="text-[#FFFFFF] font-bold">04</span> / REGISTRATION
               </div>
               <h2 className="text-[28px] sm:text-[36px] font-bold text-[#FFFFFF] tracking-[-0.02em] mt-2.5 leading-tight">
                 {REGISTRATION_INFO.statusHeadline}
@@ -273,7 +301,7 @@ export const HomePage: React.FC = () => {
                     <h3 className="text-[20px] sm:text-[22px] font-bold text-[#FFFFFF]">
                       {REGISTRATION_INFO.student.title}
                     </h3>
-                    <span className="font-mono-tech text-[13px] text-[#EFF6FF] font-semibold">
+                    <span className="tabular-digits text-[13px] text-[#EFF6FF] font-bold">
                       {REGISTRATION_INFO.student.feeLabel}
                     </span>
                   </div>
@@ -283,25 +311,15 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div className="mt-7">
-                  {REGISTRATION_INFO.studentFormUrl ? (
-                    <a
-                      href={REGISTRATION_INFO.studentFormUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      id="home-open-registration-form-btn"
-                      className="btn-navy-inverse"
-                    >
-                      <span>{REGISTRATION_INFO.student.ctaLabel}</span>
-                    </a>
-                  ) : (
-                    <Link
-                      to="/registration"
-                      id="home-open-registration-form-btn"
-                      className="btn-navy-inverse"
-                    >
-                      <span>{REGISTRATION_INFO.student.ctaLabel}</span>
-                    </Link>
-                  )}
+                  <a
+                    href={REGISTRATION_INFO.studentFormUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    id="home-open-registration-form-btn"
+                    className="btn-navy-inverse"
+                  >
+                    <span>{REGISTRATION_INFO.student.ctaLabel}</span>
+                  </a>
                 </div>
               </div>
 
@@ -312,7 +330,7 @@ export const HomePage: React.FC = () => {
                     <h3 className="text-[20px] sm:text-[22px] font-bold text-[#FFFFFF]">
                       {REGISTRATION_INFO.teacher.title}
                     </h3>
-                    <span className="font-mono-tech text-[13px] text-[#EFF6FF] font-semibold">
+                    <span className="tabular-digits text-[13px] text-[#EFF6FF] font-bold">
                       {REGISTRATION_INFO.teacher.feeLabel}
                     </span>
                   </div>
@@ -321,7 +339,7 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="mt-7 pt-4 border-t border-white/[0.22] font-mono-tech text-[12px] text-white/80">
+                <div className="mt-7 pt-4 border-t border-white/[0.22] text-[12px] font-medium text-white/80">
                   TEACHER TRACK · 全程參與或單場次觀摩皆可（報名方式另行公布）
                 </div>
               </div>
@@ -335,8 +353,8 @@ export const HomePage: React.FC = () => {
         <div className="swiss-container pt-16 pb-8 sm:pt-24 sm:pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             <div className="lg:col-span-4">
-              <div className="font-mono-tech text-[12px] tracking-[0.08em] text-[#64748B]">
-                <span className="text-[#1D4ED8] font-semibold">05</span> / FAQ
+              <div className="tabular-digits text-[12px] font-medium tracking-[0.08em] text-[#64748B]">
+                <span className="text-[#1D4ED8] font-bold">05</span> / FAQ
               </div>
               <h2 className="heading-editorial text-[26px] sm:text-[34px] font-bold mt-2.5 leading-tight">
                 常見問題
@@ -361,16 +379,16 @@ export const HomePage: React.FC = () => {
                       >
                         <div className="flex items-baseline gap-3.5">
                           <span
-                            className={`font-mono-tech text-[12px] transition-colors ${
+                            className={`tabular-digits text-[12px] transition-colors ${
                               isOpen
-                                ? 'text-[#1D4ED8] font-semibold'
-                                : 'text-[#64748B] group-hover:text-[#1D4ED8]'
+                                ? 'text-[#1D4ED8] font-bold'
+                                : 'text-[#64748B] font-medium group-hover:text-[#1D4ED8]'
                             }`}
                           >
                             {faq.code}
                           </span>
                           <span
-                            className={`text-[16px] sm:text-[17px] font-semibold transition-colors ${
+                            className={`text-[16px] sm:text-[17px] font-bold transition-colors ${
                               isOpen
                                 ? 'text-[#1D4ED8]'
                                 : 'text-[#0F172A] group-hover:text-[#1D4ED8]'
@@ -380,7 +398,7 @@ export const HomePage: React.FC = () => {
                           </span>
                         </div>
                         <span
-                          className={`font-mono-tech text-[16px] shrink-0 transition-colors ${
+                          className={`text-[16px] font-bold shrink-0 transition-colors ${
                             isOpen
                               ? 'text-[#1D4ED8]'
                               : 'text-[#64748B] group-hover:text-[#1D4ED8]'

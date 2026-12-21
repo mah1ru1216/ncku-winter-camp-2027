@@ -17,7 +17,7 @@ export const SubpageHeader: React.FC<SubpageHeaderProps> = ({
   return (
     <section className="w-full border-b border-[#E2E8F0] bg-[#F4F6F9]">
       <div className="swiss-container py-12 sm:py-16">
-        <div className="flex items-center gap-2 font-mono-tech text-[12px] text-[#64748B] mb-4">
+        <div className="flex items-center gap-2 tabular-digits text-[12px] text-[#64748B] mb-4">
           <Link
             to="/"
             className="hover:text-[#1D4ED8] transition-colors no-underline text-[#475569] font-medium"

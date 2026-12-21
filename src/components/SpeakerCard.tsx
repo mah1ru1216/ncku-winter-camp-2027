@@ -27,18 +27,18 @@ export const SpeakerCard: React.FC<SpeakerCardProps> = ({ speaker, indexNumber }
           />
         ) : (
           <div className="w-full h-full p-3 flex flex-col justify-between">
-            <div className="flex items-center justify-between font-mono-tech text-[10px] text-[#64748B]">
+            <div className="flex items-center justify-between tabular-digits text-[10px] text-[#64748B]">
               <span>{indexNumber}</span>
               <span>RATIO 1:1</span>
             </div>
 
             <div className="my-auto text-center px-2">
-              <span className="font-mono-tech text-[12px] text-[#475569] tracking-[0.02em]">
+              <span className="tabular-digits text-[12px] text-[#475569] tracking-[0.02em]">
                 [ 教授頭像預留 / 1:1 ]
               </span>
             </div>
 
-            <div className="font-mono-tech text-[10px] text-[#64748B] text-right">
+            <div className="tabular-digits text-[10px] text-[#64748B] text-right">
               TOP-ALIGNED
             </div>
           </div>
@@ -56,7 +56,7 @@ export const SpeakerCard: React.FC<SpeakerCardProps> = ({ speaker, indexNumber }
 
         <div className="border-t border-[#E2E8F0] my-3" />
 
-        <div className="font-mono-tech text-[10px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase">
+        <div className="tabular-digits text-[10px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase">
           TOPIC · 演講主題
         </div>
         <p className="text-[13.5px] font-semibold text-[#0F172A] mt-1 leading-relaxed">

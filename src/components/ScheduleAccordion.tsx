@@ -38,14 +38,14 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
           <button
             type="button"
             onClick={() => setAll(true)}
-            className="font-mono-tech text-[12px] font-medium px-3 py-1.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#F8FAFC] text-[#0F172A] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+            className="tabular-digits text-[12px] font-medium px-3 py-1.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#F8FAFC] text-[#0F172A] hover:text-[#1D4ED8] transition-colors cursor-pointer"
           >
             展開全部三日
           </button>
           <button
             type="button"
             onClick={() => setAll(false)}
-            className="font-mono-tech text-[12px] font-medium px-3 py-1.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#F8FAFC] text-[#0F172A] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+            className="tabular-digits text-[12px] font-medium px-3 py-1.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#F8FAFC] text-[#0F172A] hover:text-[#1D4ED8] transition-colors cursor-pointer"
           >
             全部收合
           </button>
@@ -74,14 +74,14 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
               >
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span
-                    className={`font-mono-tech text-[13px] ${
+                    className={`tabular-digits text-[13px] ${
                       isOpen ? 'text-[#1D4ED8]' : 'text-[#475569]'
                     }`}
                     aria-hidden="true"
                   >
                     {isOpen ? '▼' : '▶'}
                   </span>
-                  <span className="font-mono-tech text-[16px] sm:text-[17px] font-semibold text-[#0F172A]">
+                  <span className="tabular-digits text-[16px] sm:text-[17px] font-semibold text-[#0F172A]">
                     {day.dateCode}（{day.weekday}）
                   </span>
                   <span className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] tracking-[-0.01em]">
@@ -89,7 +89,7 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
                   </span>
                 </div>
 
-                <span className="font-mono-tech text-[11px] tracking-[0.06em] text-[#64748B] shrink-0 hidden sm:inline">
+                <span className="tabular-digits text-[11px] tracking-[0.06em] text-[#64748B] shrink-0 hidden sm:inline">
                   {isOpen ? 'HIDE TABLE' : `${day.sessions.length} SESSIONS`}
                 </span>
               </button>
@@ -132,7 +132,7 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
                             }
                           >
                             <td
-                              className={`px-5 sm:px-6 py-3.5 font-mono-tech text-[13px] sm:text-[14px] border-r border-[#CBD5E1] whitespace-nowrap align-top ${
+                              className={`px-5 sm:px-6 py-3.5 tabular-digits text-[13px] sm:text-[14px] border-r border-[#CBD5E1] whitespace-nowrap align-top ${
                                 session.isBreak
                                   ? 'text-[#64748B]'
                                   : 'text-[#1D4ED8] font-medium'

@@ -1,0 +1,428 @@
+/**
+ * 國立成功大學管理學院「AI 運籌世代營」（NCKU / WINTER CAMP 2027）
+ * 集中式網站資料設定檔
+ *
+ * 日後維護說明：
+ * 1. 修改此檔案中的課表、講者、報名連結或照片路徑，首頁與各獨立子頁將自動同步更新。
+ * 2. 欲替換真實照片時，請將圖片放入 `public/images/` 資料夾，並將對應欄位的 `imageUrl` 或 `avatarUrl`
+ *    改為 `images/檔名.jpg`（留空字串 `""` 時，系統會自動呈現素淨的工程線框預留框）。
+ * 3. 當報名正式開放時，只需在 `registration.studentFormUrl` 填入 Google 表單網址，
+ *    全站「開啟報名表單 ↗」按鈕即會自動切換為另開新分頁前往外部表單。
+ */
+
+export interface NavItem {
+  id: string;
+  code: string;
+  label: string;
+  path: string;
+  englishLabel: string;
+}
+
+export interface HeroSlide {
+  id: string;
+  indexLabel: string;
+  title: string;
+  caption: string;
+  /** 填入真實照片路徑（例如 'images/hero-01.jpg'）；留空則顯示 4:3 素淨虛線預留框 */
+  imageUrl: string;
+}
+
+export interface KeyFact {
+  code: string;
+  label: string;
+  value: string;
+}
+
+export interface PerspectiveItem {
+  id: string;
+  tag: string;
+  title: string;
+  description: string;
+}
+
+export interface DailyOverviewItem {
+  dayLabel: string;
+  dateCode: string;
+  title: string;
+  description: string;
+}
+
+export interface ScheduleSession {
+  time: string;
+  activity: string;
+  speakerOrVenue: string;
+  isBreak?: boolean;
+}
+
+export interface ScheduleDay {
+  id: string;
+  dateCode: string;
+  weekday: string;
+  theme: string;
+  defaultOpen?: boolean;
+  footnote?: string;
+  sessions: ScheduleSession[];
+}
+
+export interface SpeakerProfile {
+  id: string;
+  code: string;
+  name: string;
+  affiliation: string;
+  topic: string;
+  shortBio: string;
+  extendedNote: string;
+  /** 填入真實 1:1 頭像路徑（例如 'images/speaker-01.jpg'）；留空則顯示 1:1 素淨預留框 */
+  avatarUrl: string;
+}
+
+export interface SessionLecturer {
+  name: string;
+  affiliation: string;
+  topic: string;
+  sessionTime: string;
+}
+
+export interface FaqItem {
+  id: string;
+  code: string;
+  question: string;
+  answer: string;
+  internalLink?: {
+    label: string;
+    path: string;
+  };
+}
+
+export const SITE_META = {
+  campCode: 'NCKU / WINTER CAMP 2027',
+  title: 'AI 運籌世代營',
+  titleLines: ['AI 運籌', '世代營'] as const,
+  subtitle: '成功大學管理學院',
+  heroQuestion: '資源有限，怎麼做出好決定？',
+  heroDescription:
+    '走進成功大學管理學院，和隊友一起玩供應鏈遊戲、分析決策案例，再用 AI 和運籌學提出自己的解法。',
+  dateBadge: '2027.02.01 — 02.03',
+  /** 校徽圖片路徑（例如 'images/ncku-logo.svg'）；留空則顯示校徽預留方框 */
+  emblemImageUrl: '',
+};
+
+export const NAV_ITEMS: NavItem[] = [
+  { id: 'home', code: '01', label: '首頁', path: '/', englishLabel: 'OVERVIEW' },
+  { id: 'registration', code: '02', label: '報名專區', path: '/registration', englishLabel: 'REGISTRATION' },
+  { id: 'experience', code: '03', label: '營隊內容', path: '/experience', englishLabel: 'EXPERIENCE' },
+  { id: 'speakers', code: '04', label: '主講者介紹', path: '/speakers', englishLabel: 'SPEAKERS' },
+  { id: 'program', code: '05', label: '時間表', path: '/program', englishLabel: 'PROGRAM' },
+  { id: 'ncku-iim', code: '06', label: '成大工資管', path: '/ncku-iim', englishLabel: 'NCKU IIM' },
+  { id: 'ncku-tcm', code: '07', label: '成大交管', path: '/ncku-tcm', englishLabel: 'NCKU TCM' },
+  { id: 'archive-2026', code: '08', label: '2026 營隊介紹', path: '/archive-2026', englishLabel: 'ARCHIVE 2026' },
+  { id: 'contact', code: '09', label: '聯絡我們', path: '/contact', englishLabel: 'CONTACT' },
+];
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'slide-01',
+    indexLabel: '01 / 04',
+    title: '預留區：2026 去年活動照片',
+    caption: '場次紀錄 01｜實驗博弈與課堂互動實況（建議比例 4:3）',
+    imageUrl: '',
+  },
+  {
+    id: 'slide-02',
+    indexLabel: '02 / 04',
+    title: '預留區：2026 去年活動照片',
+    caption: '場次紀錄 02｜供應鏈啤酒遊戲小組決策模擬（建議比例 4:3）',
+    imageUrl: '',
+  },
+  {
+    id: 'slide-03',
+    indexLabel: '03 / 04',
+    title: '預留區：2026 去年活動照片',
+    caption: '場次紀錄 03｜專題講座與跨組討論現場（建議比例 4:3）',
+    imageUrl: '',
+  },
+  {
+    id: 'slide-04',
+    indexLabel: '04 / 04',
+    title: '預留區：2026 去年活動照片',
+    caption: '場次紀錄 04｜小組成果發表與評審講評頒獎（建議比例 4:3）',
+    imageUrl: '',
+  },
+];
+
+export const KEY_FACTS: KeyFact[] = [
+  {
+    code: 'DATE',
+    label: '活動日期',
+    value: '2 月 1 日（一）至 3 日（三）',
+  },
+  {
+    code: 'LOCATION',
+    label: '活動地點',
+    value: '台南 · 成功大學',
+  },
+  {
+    code: 'PARTICIPANTS',
+    label: '參加對象',
+    value: '高中生與高中教師',
+  },
+  {
+    code: 'DEADLINE',
+    label: '報名期間',
+    value: '待公告',
+  },
+];
+
+export const PERSPECTIVES: PerspectiveItem[] = [
+  {
+    id: 'students',
+    tag: 'TRACK A / HIGH SCHOOL STUDENTS',
+    title: '高中生｜試著做決定',
+    description:
+      '如果下週的訂單突然翻倍，今天該補多少貨？從啤酒遊戲看懂需求預測和庫存的關係，再和隊友上台分享策略，探索工管與資管的差異。',
+  },
+  {
+    id: 'teachers',
+    tag: 'TRACK B / HIGH SCHOOL EDUCATORS',
+    title: '高中教師｜把案例帶回教室',
+    description:
+      '觀摩教授如何帶領決策遊戲，蒐集 AI 與運籌教學素材，了解管理學院各系的學習方向，陪學生探索升學選擇。',
+  },
+];
+
+export const DAILY_OVERVIEW: DailyOverviewItem[] = [
+  {
+    dayLabel: '第一天｜從猜數字理解策略',
+    dateCode: 'DAY 01 · 02.01',
+    title: '從猜數字理解策略',
+    description:
+      '試著猜出全班平均值的三分之二。當每個人都在推測別人怎麼選，你會改變答案嗎？下午再用社群案例，找出影響訊息傳播的因素。',
+  },
+  {
+    dayLabel: '第二天｜用資料決定訂貨量',
+    dateCode: 'DAY 02 · 02.02',
+    title: '用資料決定訂貨量',
+    description:
+      '從 AI 與資訊管理入門，透過啤酒遊戲扮演供應鏈中的不同角色，觀察資訊延遲如何影響庫存。',
+  },
+  {
+    dayLabel: '第三天｜提出小組解法',
+    dateCode: 'DAY 03 · 02.03',
+    title: '提出小組解法',
+    description:
+      '選一個想改善的問題，說明能用哪些資料、有哪些限制，以及如何用 AI 或運籌方法做決定。各組發表後，由老師講評與頒獎。',
+  },
+];
+
+export const SCHEDULE_DAYS: ScheduleDay[] = [
+  {
+    id: 'day-1',
+    dateCode: '02.01',
+    weekday: '一',
+    theme: '運籌入門與社群策略',
+    defaultOpen: true,
+    sessions: [
+      { time: '08:30–08:45', activity: '報到與小組認識彼此', speakerOrVenue: '助教' },
+      { time: '08:45–09:15', activity: '開場（介紹本營隊相關事務）', speakerOrVenue: '王逸琳主任' },
+      { time: '09:15–10:00', activity: '運籌學入門簡介', speakerOrVenue: '王逸琳主任' },
+      { time: '10:00–10:15', activity: '休息', speakerOrVenue: '', isBreak: true },
+      { time: '10:15–12:00', activity: '邀請國際學者進行演講', speakerOrVenue: '待公布' },
+      { time: '12:00–13:15', activity: '午餐（成功大學）', speakerOrVenue: '', isBreak: true },
+      { time: '13:15–15:00', activity: '實驗博弈學：猜一猜平均值的 2/3', speakerOrVenue: '林仁彥教授' },
+      { time: '15:00–15:30', activity: '休息與小組討論', speakerOrVenue: '助教', isBreak: true },
+      { time: '15:30–17:00', activity: '流量密碼戰：尋找引爆社群的關鍵（3人）', speakerOrVenue: '王逸琳主任' },
+    ],
+  },
+  {
+    id: 'day-2',
+    dateCode: '02.02',
+    weekday: '二',
+    theme: 'AI 與供應鏈遊戲',
+    defaultOpen: false,
+    sessions: [
+      { time: '08:30–08:45', activity: '報到', speakerOrVenue: '' },
+      { time: '08:45–09:15', activity: '開場（介紹本營隊相關事務）', speakerOrVenue: '' },
+      { time: '09:15–10:00', activity: 'AI 與資管入門簡介', speakerOrVenue: '丁顥助理教授' },
+      { time: '10:00–10:15', activity: '休息', speakerOrVenue: '', isBreak: true },
+      { time: '10:15–12:00', activity: '邀請國際學者進行演講', speakerOrVenue: '待公布' },
+      { time: '12:00–13:15', activity: '午餐（成功大學）', speakerOrVenue: '', isBreak: true },
+      { time: '13:15–15:00', activity: '時空建築師：關鍵時刻', speakerOrVenue: '王逸琳主任' },
+      { time: '15:00–15:30', activity: '休息與小組討論', speakerOrVenue: '助教', isBreak: true },
+      { time: '15:30–17:00', activity: '供應鏈介紹：啤酒遊戲（名稱暫定）', speakerOrVenue: '林珮君教授' },
+    ],
+  },
+  {
+    id: 'day-3',
+    dateCode: '02.03',
+    weekday: '三',
+    theme: '分組報告與成果發表',
+    defaultOpen: false,
+    footnote: '第三天活動於 12:00 結束，不提供午餐。',
+    sessions: [
+      { time: '08:00–08:30', activity: '報到', speakerOrVenue: '光復校區校門口' },
+      { time: '08:30–10:00', activity: '分組報告：規劃想要利用 AI 或 OR 來做的事情', speakerOrVenue: '全部老師' },
+      { time: '10:00–10:30', activity: '休息與撰寫心得', speakerOrVenue: '助教', isBreak: true },
+      { time: '10:30–12:00', activity: '總結（含評審頒獎、相關科系介紹）', speakerOrVenue: '全部老師' },
+    ],
+  },
+];
+
+export const SPEAKERS: SpeakerProfile[] = [
+  {
+    id: 'speaker-01',
+    code: 'SPEAKER 01',
+    name: '何逸人特聘教授',
+    affiliation: '[ 職稱／所屬單位預留 ]',
+    topic: '演講主題待正式公告',
+    shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
+    extendedNote: '完整學經歷、研究領域與演講摘要將於正式簡章公布後更新於此區塊。',
+    avatarUrl: '',
+  },
+  {
+    id: 'speaker-02',
+    code: 'SPEAKER 02',
+    name: '林雲峰講座教授',
+    affiliation: '[ 職稱／所屬單位預留 ]',
+    topic: '演講主題待正式公告',
+    shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
+    extendedNote: '完整學經歷、研究領域與演講摘要將於正式簡章公布後更新於此區塊。',
+    avatarUrl: '',
+  },
+  {
+    id: 'speaker-03',
+    code: 'SPEAKER 03',
+    name: '王逸琳教授兼系主任',
+    affiliation: '國立成功大學工業與資訊管理學系',
+    topic: '運籌學入門簡介 ／ 流量密碼戰 ／ 時空建築師：關鍵時刻',
+    shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
+    extendedNote: '帶領第一天「運籌學入門簡介」、「流量密碼戰：尋找引爆社群的關鍵」及第二天「時空建築師：關鍵時刻」主題課程。',
+    avatarUrl: '',
+  },
+  {
+    id: 'speaker-04',
+    code: 'SPEAKER 04',
+    name: '林珮君教授',
+    affiliation: '國立成功大學交通管理科學系',
+    topic: '供應鏈介紹：啤酒遊戲（名稱暫定）',
+    shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
+    extendedNote: '帶領第二天下午「供應鏈介紹：啤酒遊戲（名稱暫定）」，引導學員體驗供應鏈長鞭效應與庫存訂貨決策。',
+    avatarUrl: '',
+  },
+  {
+    id: 'speaker-05',
+    code: 'SPEAKER 05',
+    name: '林仁彥教授',
+    affiliation: '[ 職稱／所屬單位預留 ]',
+    topic: '實驗博弈學：猜一猜平均值的 2/3',
+    shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
+    extendedNote: '帶領第一天下午「實驗博弈學：猜一猜平均值的 2/3」，從互動實驗解析策略推論與群體決策行為。',
+    avatarUrl: '',
+  },
+];
+
+/** 課表內列出的專題引導教師（供「主講者介紹」子頁延伸檢索） */
+export const SESSION_LECTURERS: SessionLecturer[] = [
+  {
+    name: '丁顥助理教授',
+    affiliation: '[ 所屬單位預留欄位 ]',
+    topic: 'AI 與資管入門簡介',
+    sessionTime: '02.02（二）09:15–10:00',
+  },
+];
+
+export const REGISTRATION_INFO = {
+  statusHeadline: '報名日期待公告',
+  /**
+   * 正式開放報名時，請將下方 `studentFormUrl` 改為實際表單連結（例如 'https://forms.gle/...'）。
+   * 留空字串時，點擊「開啟報名表單 ↗」會導向站內「報名專區」子頁並顯示尚未開放提示。
+   */
+  studentFormUrl: '',
+  teacherFormUrl: '',
+  embedFormUrl: '',
+  student: {
+    title: '高中生',
+    feeLabel: 'NT$ 1,000 / 人',
+    description:
+      '每位學員新臺幣 1,000 元，包含第一天（2/1）及第二天（2/2）的午餐。第三天不提供午餐。報名分為兩階段。先填寫初步報名資料，錄取後再依通知補齊資料。報名期限待公告。',
+    ctaLabel: '開啟報名表單 ↗',
+    stages: [
+      {
+        step: 'STAGE 01',
+        title: '第一階段｜填寫初步報名資料',
+        detail: '線上填寫個人基本資料與參加動機，報名起訖日期將於本頁正式公告。',
+      },
+      {
+        step: 'STAGE 02',
+        title: '第二階段｜錄取通知與補齊資料',
+        detail: '經主辦單位審核通知錄取後，依信件說明於期限內完成繳費與家長同意書等資料補件。',
+      },
+    ],
+  },
+  teacher: {
+    title: '高中教師',
+    feeLabel: '免報名費',
+    description: '教師免報名費，可全程參加或選擇部分場次。報名方式將另行公布。',
+  },
+};
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-lunch',
+    code: 'Q01',
+    question: '營隊費用包含哪幾天的午餐？',
+    answer:
+      '高中生報名費（每位新臺幣 1,000 元）包含第一天（2/1）及第二天（2/2）的午餐；第三天（2/3）活動於中午 12:00 結束，不提供午餐。高中教師免報名費。',
+  },
+  {
+    id: 'faq-accommodation',
+    code: 'Q02',
+    question: '營隊有提供住宿嗎？',
+    answer: '本營隊不提供住宿，外縣市學員與教師請自行安排住宿與往返交通。',
+  },
+  {
+    id: 'faq-location',
+    code: 'Q03',
+    question: '在哪裡集合？',
+    answer:
+      '主要活動地點位於國立成功大學光復校區管理學院（第三天 08:00–08:30 於光復校區校門口報到）。確切報到地點與教室編號將於錄取後隨行前通知一併公告。',
+  },
+  {
+    id: 'faq-archive',
+    code: 'Q04',
+    question: '可以看看上一屆的活動嗎？',
+    answer:
+      '可以，歡迎前往站內「2026 營隊介紹」分頁，查看上一屆營隊的活動照片預留區、課程主軸與現場紀實。',
+    internalLink: {
+      label: '前往 2026 營隊介紹 →',
+      path: '/archive-2026',
+    },
+  },
+];
+
+export const FOOTER_INFO = {
+  organizer: {
+    name: '國立成功大學工業與資訊管理學系暨資訊管理研究所',
+    url: 'https://www.iim.ncku.edu.tw/',
+  },
+  coOrganizers: [
+    {
+      name: '國立成功大學交通管理科學系',
+      url: 'https://www.tcm.ncku.edu.tw/',
+    },
+    {
+      name: '國立成功大學通識教育中心',
+      url: 'https://cge.ncku.edu.tw/',
+    },
+  ],
+  socialLinks: [
+    { label: 'Instagram（預留連結）', url: '' },
+    { label: 'Facebook（預留連結）', url: '' },
+  ],
+  contact: {
+    personPlaceholder: '[ 營隊聯絡負責人姓名／職稱預留 ]',
+    emailPlaceholder: '[ 聯絡信箱預留：example@ncku.edu.tw ]',
+    phonePlaceholder: '[ 聯絡電話預留：(06) 275-7575 #53100 ]',
+    address: '70101 臺南市東區大學路 1 號（國立成功大學光復校區管理學院）',
+    officeHoursPlaceholder: '週一至週五 09:00–17:00（例假日除外）',
+  },
+};

@@ -1,8 +1,12 @@
 import React from 'react';
 import { SubpageHeader } from '../components/SubpageHeader';
 import { OFFICIAL_LINKS } from '../data/campData';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export const DepartmentsPage: React.FC = () => {
+  const iimPhotoSrc = resolveAssetUrl('images/dept-iim.png');
+  const tcmPhotoSrc = resolveAssetUrl('images/dept-tcm.png');
+
   return (
     <div className="bg-[#FFFFFF]">
       <SubpageHeader
@@ -45,31 +49,31 @@ export const DepartmentsPage: React.FC = () => {
                 結合「工業管理」與「資訊管理」的系統決策訓練。在本營隊中，學員與教師將透過運籌學建模、社群策略實驗與 AI 資訊管理實例，探索兩大領域如何相輔相成解決複雜系統問題。
               </p>
 
-              {/* 4:3 系所照片預留框 */}
-              <div className="mt-6 w-full aspect-[4/3] rounded-[6px] border border-[#E2E8F0] bg-[#F1F5F9] p-3.5">
-                <div className="w-full h-full rounded-[4px] border border-dashed border-[#94A3B8] flex flex-col items-center justify-center text-center p-4">
-                  <span className="tabular-digits text-[12px] font-medium text-[#475569]">
-                    [ 預留區：成大工資管系館／教學空間照片 / 比例 4:3 ]
-                  </span>
-                </div>
+              {/* 4:3 系所館舍照片 */}
+              <div className="mt-6 w-full aspect-[4/3] rounded-[6px] border border-[#E2E8F0] bg-[#FFFFFF] overflow-hidden flex items-center justify-center">
+                <img
+                  src={iimPhotoSrc}
+                  alt="國立成功大學工業與資訊管理學系暨資訊管理研究所系館"
+                  className="w-full h-full object-contain"
+                />
               </div>
 
-              {/* 系所特色預留文字區 */}
+              {/* 系所特色說明 */}
               <div className="mt-6 border-t border-b border-[#E2E8F0] divide-y divide-[#E2E8F0]">
                 <div className="py-4">
                   <div className="text-[14px] font-bold text-[#0F172A]">
                     工業管理與運籌決策
                   </div>
-                  <p className="text-[13.5px] text-[#475569] leading-[1.75] mt-1">
-                    [ 預留文字：作業研究、生產與服務系統最佳化、品質管理與決策分析核心特色簡介 ]
+                  <p className="text-[14px] text-[#334155] leading-[1.8] mt-1.5">
+                    用數學模型與模擬比較生產排程、資源分配及庫存策略，找出符合時間與成本限制的做法。
                   </p>
                 </div>
                 <div className="py-4">
                   <div className="text-[14px] font-bold text-[#0F172A]">
                     資訊管理與人工智慧
                   </div>
-                  <p className="text-[13.5px] text-[#475569] leading-[1.75] mt-1">
-                    [ 預留文字：資料科學、機器學習應用、企業資訊系統設計與數位決策核心特色簡介 ]
+                  <p className="text-[14px] text-[#334155] leading-[1.8] mt-1.5">
+                    透過程式設計、資料分析與資訊系統，把分散的訂單、庫存與銷售紀錄整理成決策依據。
                   </p>
                 </div>
               </div>
@@ -118,31 +122,31 @@ export const DepartmentsPage: React.FC = () => {
                 結合作業研究、資料分析與運輸系統管理，涵蓋陸海空運輸規劃、電信網路與全球供應鏈物流。營隊第二天的「供應鏈介紹：啤酒遊戲」即展現物流資訊延遲與庫存決策的核心課題。
               </p>
 
-              {/* 4:3 系所照片預留框 */}
-              <div className="mt-6 w-full aspect-[4/3] rounded-[6px] border border-[#E2E8F0] bg-[#F1F5F9] p-3.5">
-                <div className="w-full h-full rounded-[4px] border border-dashed border-[#94A3B8] flex flex-col items-center justify-center text-center p-4">
-                  <span className="tabular-digits text-[12px] font-medium text-[#475569]">
-                    [ 預留區：成大交管系館／課程活動照片 / 比例 4:3 ]
-                  </span>
-                </div>
+              {/* 4:3 系所館舍照片 */}
+              <div className="mt-6 w-full aspect-[4/3] rounded-[6px] border border-[#E2E8F0] bg-[#F1F5F9] overflow-hidden">
+                <img
+                  src={tcmPhotoSrc}
+                  alt="國立成功大學交通管理科學系系館"
+                  className="w-full h-full object-cover"
+                />
               </div>
 
-              {/* 系所特色預留文字區 */}
+              {/* 系所特色說明 */}
               <div className="mt-6 border-t border-b border-[#E2E8F0] divide-y divide-[#E2E8F0]">
                 <div className="py-4">
                   <div className="text-[14px] font-bold text-[#0F172A]">
                     物流與供應鏈運籌
                   </div>
-                  <p className="text-[13.5px] text-[#475569] leading-[1.75] mt-1">
-                    [ 預留文字：全球運籌管理、倉儲配送最佳化與供應鏈韌性分析核心特色簡介 ]
+                  <p className="text-[14px] text-[#334155] leading-[1.8] mt-1.5">
+                    在載重、時間與成本限制下安排配送路線。遇到臨時訂單時，思考如何重新配置車輛。
                   </p>
                 </div>
                 <div className="py-4">
                   <div className="text-[14px] font-bold text-[#0F172A]">
                     智慧運輸與路網決策
                   </div>
-                  <p className="text-[13.5px] text-[#475569] leading-[1.75] mt-1">
-                    [ 預留文字：大眾運輸排班規劃、航空與海運管理、交通大數據分析核心特色簡介 ]
+                  <p className="text-[14px] text-[#334155] leading-[1.8] mt-1.5">
+                    分析旅次需求與轉乘行為，比較不同路線、班距與票價對乘客的影響。
                   </p>
                 </div>
               </div>

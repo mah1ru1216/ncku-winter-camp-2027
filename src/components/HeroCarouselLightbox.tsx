@@ -39,8 +39,8 @@ export const HeroCarouselLightbox: React.FC = () => {
   }, [lightboxOpen, goPrev, goNext]);
 
   return (
-    /* 外層預留右下錯位偏移空間（手機 6px、桌機 12px），避免手機版產生水平捲軸 */
-    <div className="relative pr-[6px] pb-[6px] sm:pr-[12px] sm:pb-[12px]">
+    /* 外層預留右下錯位偏移與左下貼標空間（手機 6px、桌機 12px），絕不產生水平捲軸 */
+    <div className="relative pr-[6px] pb-[14px] sm:pr-[12px] sm:pb-[18px]">
       <div className="relative w-full aspect-[4/3]">
         {/* 硬邊錯位幾何底層：純實色 #DBEAFE + 1px #93C5FD 細框，無模糊陰影 */}
         <div
@@ -49,7 +49,7 @@ export const HeroCarouselLightbox: React.FC = () => {
         />
 
         {/* 前景相框本體：#E6ECF4 冷石板灰底 + 1px solid #94A3B8 實線外框 + 8px 圓角 */}
-        <div className="relative w-full h-full rounded-[8px] border border-[#94A3B8] bg-[#E6ECF4] overflow-hidden">
+        <div className="relative w-full h-full rounded-[8px] border border-[#94A3B8] bg-[#E6ECF4] overflow-hidden group/frame">
           {/* 內側四角 L 型細線取景角標（長 14px、寬 2px、#1D4ED8） */}
           <span
             aria-hidden="true"
@@ -74,7 +74,7 @@ export const HeroCarouselLightbox: React.FC = () => {
             id="hero-photo-lightbox-trigger"
             onClick={() => setLightboxOpen(true)}
             aria-label={`檢視大圖：${currentSlide.caption}`}
-            className="w-full h-full block text-left p-0 m-0 bg-transparent border-0 cursor-zoom-in group relative"
+            className="w-full h-full block text-left p-0 m-0 bg-transparent border-0 cursor-zoom-in relative overflow-hidden"
           >
             {currentImageSrc ? (
               HERO_SLIDES.map((slide, idx) => {
@@ -88,9 +88,9 @@ export const HeroCarouselLightbox: React.FC = () => {
                     alt={slide.caption}
                     loading="eager"
                     decoding="async"
-                    className={`w-full h-full object-cover ${
+                    className={`w-full h-full object-cover transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isCurrent
-                        ? 'relative z-[1] opacity-100'
+                        ? 'relative z-[1] opacity-100 group-hover/frame:scale-[1.015]'
                         : 'absolute inset-0 z-0 opacity-0 pointer-events-none'
                     }`}
                   />
@@ -109,9 +109,9 @@ export const HeroCarouselLightbox: React.FC = () => {
             )}
           </button>
 
-          {/* 底部中央極簡輪播控制列：左右切換小箭頭 + 3 顆輪播點 */}
+          {/* 右下角極簡輪播控制列（避開左下角日期貼標，左右按鈕 >=36px 明確好點） */}
           <div
-            className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1]"
+            className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1 px-2 py-1 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1] shadow-[0_1px_3px_rgba(15,23,42,0.1)]"
             aria-label="活動照片輪播控制項"
           >
             <button
@@ -119,7 +119,7 @@ export const HeroCarouselLightbox: React.FC = () => {
               id="hero-carousel-prev"
               onClick={goPrev}
               aria-label="上一張活動照片"
-              className="w-6 h-6 rounded-[4px] flex items-center justify-center text-[#0F172A] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors cursor-pointer text-[13px] font-bold leading-none"
+              className="w-8 h-8 rounded-[4px] flex items-center justify-center text-[#0F172A] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors cursor-pointer text-[15px] font-bold leading-none"
             >
               ‹
             </button>
@@ -135,7 +135,7 @@ export const HeroCarouselLightbox: React.FC = () => {
                     aria-selected={isCurrent}
                     aria-label={`切換至第 ${idx + 1} 張活動照片`}
                     onClick={() => setActiveIndex(idx)}
-                    className={`h-2 rounded-full transition-colors cursor-pointer ${
+                    className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
                       isCurrent
                         ? 'w-5 bg-[#1D4ED8]'
                         : 'w-2 bg-[#CBD5E1] hover:bg-[#64748B]'
@@ -150,11 +150,21 @@ export const HeroCarouselLightbox: React.FC = () => {
               id="hero-carousel-next"
               onClick={goNext}
               aria-label="下一張活動照片"
-              className="w-6 h-6 rounded-[4px] flex items-center justify-center text-[#0F172A] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors cursor-pointer text-[13px] font-bold leading-none"
+              className="w-8 h-8 rounded-[4px] flex items-center justify-center text-[#0F172A] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors cursor-pointer text-[15px] font-bold leading-none"
             >
               ›
             </button>
           </div>
+        </div>
+
+        {/* 相框左下角略微傾斜（-2 度）實色深海軍藍日期貼標：2027.02.01 — 02.03（無光暈） */}
+        <div
+          aria-label="活動日期 2027.02.01 — 02.03"
+          className="absolute -bottom-3 left-3 sm:left-4 z-30 -rotate-2 bg-[#1E3A8A] text-[#FFFFFF] border-2 border-[#FFFFFF] rounded-[6px] px-3.5 py-1.5 select-none pointer-events-none"
+        >
+          <span className="tabular-digits text-[12px] sm:text-[13px] font-bold tracking-[0.05em]">
+            2027.02.01 — 02.03
+          </span>
         </div>
       </div>
 
@@ -166,7 +176,7 @@ export const HeroCarouselLightbox: React.FC = () => {
           aria-modal="true"
           aria-label="2026 去年活動照片大圖檢視"
           onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-[70] bg-[#0F172A]/60 flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[70] bg-[#0F172A]/65 flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -178,7 +188,7 @@ export const HeroCarouselLightbox: React.FC = () => {
                 <span className="tabular-digits text-[12px] text-[#1D4ED8] font-bold shrink-0">
                   {currentSlide.indexLabel}
                 </span>
-                <span className="text-[13.5px] font-medium text-[#0F172A] truncate">
+                <span className="text-[13.5px] font-semibold text-[#0F172A] truncate">
                   {currentSlide.caption}
                 </span>
               </div>
@@ -188,7 +198,7 @@ export const HeroCarouselLightbox: React.FC = () => {
                 id="hero-lightbox-close"
                 onClick={() => setLightboxOpen(false)}
                 aria-label="關閉大圖檢視"
-                className="w-8 h-8 shrink-0 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#1D4ED8] flex items-center justify-center transition-colors cursor-pointer text-[13px] font-bold"
+                className="w-11 h-11 shrink-0 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#1D4ED8] flex items-center justify-center transition-colors cursor-pointer text-[14px] font-bold"
               >
                 ✕
               </button>
@@ -215,7 +225,7 @@ export const HeroCarouselLightbox: React.FC = () => {
             </div>
 
             {/* 燈箱底欄切換控制 */}
-            <div className="px-5 py-3 bg-[#F8FAFC] border-t border-[#E2E8F0] flex items-center justify-between">
+            <div className="px-5 py-3 bg-[#F8FAFC] border-t border-[#E2E8F0] flex items-center justify-between gap-4">
               <div className="flex items-center gap-1.5">
                 {HERO_SLIDES.map((slide, idx) => (
                   <button
@@ -223,7 +233,7 @@ export const HeroCarouselLightbox: React.FC = () => {
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     aria-label={`切換至第 ${idx + 1} 張`}
-                    className={`h-2 rounded-full transition-colors cursor-pointer ${
+                    className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
                       idx === activeIndex
                         ? 'w-6 bg-[#1D4ED8]'
                         : 'w-2 bg-[#CBD5E1] hover:bg-[#64748B]'
@@ -236,14 +246,14 @@ export const HeroCarouselLightbox: React.FC = () => {
                 <button
                   type="button"
                   onClick={goPrev}
-                  className="px-3 py-1.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[12px] font-medium text-[#0F172A] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                  className="min-h-[40px] px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[12.5px] font-bold text-[#0F172A] hover:text-[#1D4ED8] transition-colors cursor-pointer"
                 >
                   ← 上一張
                 </button>
                 <button
                   type="button"
                   onClick={goNext}
-                  className="px-3 py-1.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[12px] font-medium text-[#0F172A] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                  className="min-h-[40px] px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[12.5px] font-bold text-[#0F172A] hover:text-[#1D4ED8] transition-colors cursor-pointer"
                 >
                   下一張 →
                 </button>

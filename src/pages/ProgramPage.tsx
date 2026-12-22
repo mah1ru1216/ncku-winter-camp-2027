@@ -70,10 +70,10 @@ export const ProgramPage: React.FC = () => {
             id="program-tab-all"
             aria-selected={selectedDayId === null}
             onClick={() => setSelectedDayId(null)}
-            className={`tabular-digits px-4 py-2.5 rounded-[6px] text-[13.5px] font-bold border transition-colors cursor-pointer ${
+            className={`tabular-digits min-h-[44px] px-4 py-2.5 rounded-[6px] text-[13.5px] font-bold border transition-colors cursor-pointer ${
               selectedDayId === null
                 ? 'bg-[#1E3A8A] border-[#1E3A8A] text-[#FFFFFF]'
-                : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
+                : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8] hover:bg-[#EFF6FF]'
             }`}
           >
             全部三日
@@ -89,10 +89,10 @@ export const ProgramPage: React.FC = () => {
                 id={`program-tab-${day.id}`}
                 aria-selected={isSelected}
                 onClick={() => setSelectedDayId(day.id)}
-                className={`tabular-digits px-4 py-2.5 rounded-[6px] text-[13.5px] font-bold border transition-colors cursor-pointer ${
+                className={`tabular-digits min-h-[44px] px-4 py-2.5 rounded-[6px] text-[13.5px] font-bold border transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-[#1E3A8A] border-[#1E3A8A] text-[#FFFFFF]'
-                    : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
+                    : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#0F172A] hover:border-[#1D4ED8] hover:text-[#1D4ED8] hover:bg-[#EFF6FF]'
                 }`}
               >
                 Day {idx + 1} · {day.dateCode}（{day.weekday}）

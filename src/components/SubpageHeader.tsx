@@ -38,7 +38,7 @@ export const SubpageHeader: React.FC<SubpageHeaderProps> = ({
           </span>
         </div>
 
-        <h1 className="heading-editorial text-[30px] sm:text-[40px] font-black leading-tight tracking-[-0.025em]">
+        <h1 className="type-page-title">
           {title}
         </h1>
         <p className="text-[15px] sm:text-[16px] text-[#334155] leading-[1.8] mt-3 max-w-3xl">

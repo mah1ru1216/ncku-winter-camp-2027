@@ -57,7 +57,7 @@ export const HomePage: React.FC = () => {
                 {SITE_META.campCode}
               </div>
 
-              <h1 className="text-[46px] sm:text-[58px] lg:text-[62px] xl:text-[68px] font-black text-[#0F172A] leading-[1.1] tracking-[-0.03em] mt-5">
+              <h1 className="type-display mt-5">
                 <span className="block">{SITE_META.titleLines[0]}</span>
                 <span className="block mt-1">{SITE_META.titleLines[1]}</span>
               </h1>
@@ -356,7 +356,7 @@ export const HomePage: React.FC = () => {
                         id={`faq-toggle-${faq.id}`}
                         onClick={() => toggleFaq(faq.id)}
                         aria-expanded={isOpen}
-                        className="w-full py-5 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer group"
+                        className="w-full min-h-[60px] py-5 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer group"
                       >
                         <div className="flex items-baseline gap-3.5">
                           <span
@@ -390,18 +390,23 @@ export const HomePage: React.FC = () => {
                         </span>
                       </button>
 
-                      {isOpen && (
-                        <div className="pb-6 pl-0 sm:pl-9 pr-4 text-[15px] text-[#334155] leading-[1.8]">
-                          <p>{faq.answer}</p>
-                          {faq.internalLink && (
-                            <div className="mt-3">
-                              <Link to={faq.internalLink.path} className="btn-underline text-[14px]">
-                                {faq.internalLink.label}
-                              </Link>
-                            </div>
-                          )}
+                      <div className="accordion-content" data-open={isOpen}>
+                        <div className="accordion-inner">
+                          <div className="pb-6 pl-0 sm:pl-9 pr-4 text-[15px] text-[#334155] leading-[1.8]">
+                            <p>{faq.answer}</p>
+                            {faq.internalLink && (
+                              <div className="mt-3">
+                                <Link
+                                  to={faq.internalLink.path}
+                                  className="btn-underline text-[14px]"
+                                >
+                                  {faq.internalLink.label}
+                                </Link>
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </div>
                   );
                 })}

@@ -40,6 +40,7 @@
     --text-body: #334155;
     --text-muted: #64748B;
     --text-placeholder: #475569;
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
@@ -85,16 +86,76 @@
   }
 }
 
-/* 等寬數字對齊（維持思源黑體字形，僅對齊時間、日期與編號數字） */
+/* 等寬數字對齊（維持思源黑體字形，僅對齊時間、日期、費用與編號數字） */
 .tabular-digits {
   font-family: "Noto Sans TC", sans-serif;
   font-variant-numeric: tabular-nums;
+}
+
+/* 出版級流體字級階梯（Noto Sans TC 單一字體，精準權重與字距對比） */
+.type-display {
+  font-size: clamp(2.625rem, 4.2vw + 0.9rem, 4.375rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #0F172A;
+}
+
+.type-page-title {
+  font-size: clamp(1.875rem, 2.2vw + 0.85rem, 2.625rem);
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #0F172A;
+}
+
+.type-section-title {
+  font-size: clamp(1.5rem, 1.5vw + 0.85rem, 2.125rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #0F172A;
+}
+
+.type-card-title {
+  font-size: clamp(1.125rem, 0.45vw + 0.95rem, 1.375rem);
+  font-weight: 700;
+  line-height: 1.34;
+  letter-spacing: -0.015em;
+  color: #0F172A;
 }
 
 /* 學術編輯大標題緊縮字距 */
 .heading-editorial {
   color: #0F172A;
   letter-spacing: -0.02em;
+}
+
+/* 精細互動卡片表面（僅 1px 邊框色切換，無浮誇陰影或彈跳） */
+.editorial-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  transition: border-color 180ms var(--ease-editorial), background-color 180ms var(--ease-editorial);
+}
+
+.editorial-card:hover {
+  border-color: #CBD5E1;
+}
+
+/* CSS Grid 平滑手風琴過渡容器 */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-editorial);
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
 }
 
 /* Hero 極淡工程座標方格底紋（40px × 40px、1px、rgba(15, 23, 42, 0.045)，向左下文字區與上下邊緣柔和淡出） */
@@ -139,21 +200,22 @@
   }
 }
 
-/* 克制的實色工程藍主按鈕（#1D4ED8 白字粗體，Hover #1E3A8A，6px 圓角） */
+/* 克制的實色工程藍主按鈕（>=44px 觸控高度，#1D4ED8 白字粗體，Hover #1E3A8A，按壓微沉 1px） */
 .btn-signal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 48px;
   background-color: #1D4ED8;
   color: #FFFFFF;
   font-weight: 700;
   font-size: 0.9375rem;
   line-height: 1.25;
-  padding: 14px 28px;
+  padding: 13px 28px;
   border-radius: 6px;
   border: 1px solid #1D4ED8;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 160ms var(--ease-editorial), border-color 160ms var(--ease-editorial), transform 120ms ease;
   cursor: pointer;
   text-decoration: none;
 }
@@ -164,21 +226,26 @@
   color: #FFFFFF;
 }
 
-/* Hero 與白底上之並排次按鈕（#FFFFFF 底、1px #CBD5E1 邊框、#0F172A 字，Hover 轉 #1D4ED8） */
+.btn-signal:active {
+  transform: translateY(1px);
+}
+
+/* Hero 與白底上之並排次按鈕（>=44px 觸控高度，#FFFFFF 底、1px #CBD5E1 邊框、#0F172A 字） */
 .btn-secondary-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 48px;
   background-color: #FFFFFF;
   color: #0F172A;
   font-weight: 700;
   font-size: 0.9375rem;
   line-height: 1.25;
-  padding: 14px 28px;
+  padding: 13px 28px;
   border-radius: 6px;
   border: 1px solid #CBD5E1;
-  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  transition: color 160ms var(--ease-editorial), border-color 160ms var(--ease-editorial), background-color 160ms var(--ease-editorial), transform 120ms ease;
   cursor: pointer;
   text-decoration: none;
 }
@@ -186,7 +253,11 @@
 .btn-secondary-outline:hover {
   border-color: #1D4ED8;
   color: #1D4ED8;
-  background-color: #FFFFFF;
+  background-color: #EFF6FF;
+}
+
+.btn-secondary-outline:active {
+  transform: translateY(1px);
 }
 
 /* 深海軍藍面板專用反轉純白按鈕（#FFFFFF 底、#1E3A8A 字，Hover #EFF6FF） */
@@ -195,15 +266,16 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 48px;
   background-color: #FFFFFF;
   color: #1E3A8A;
   font-weight: 700;
   font-size: 0.9375rem;
   line-height: 1.25;
-  padding: 14px 28px;
+  padding: 13px 28px;
   border-radius: 6px;
   border: 1px solid #FFFFFF;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 160ms var(--ease-editorial), border-color 160ms var(--ease-editorial), color 160ms var(--ease-editorial), transform 120ms ease;
   cursor: pointer;
   text-decoration: none;
 }
@@ -214,20 +286,25 @@
   color: #1E3A8A;
 }
 
+.btn-navy-inverse:active {
+  transform: translateY(1px);
+}
+
 /* 白底上之次要底線連結（#0F172A 字，Hover #1D4ED8） */
 .btn-underline {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
+  min-height: 36px;
   color: #0F172A;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.9375rem;
   line-height: 1.25;
   padding: 0.375rem 0;
   border: none;
-  border-bottom: 1px solid #0F172A;
+  border-bottom: 1.5px solid #CBD5E1;
   background: transparent;
-  transition: color 150ms ease, border-color 150ms ease;
+  transition: color 160ms var(--ease-editorial), border-color 160ms var(--ease-editorial);
   cursor: pointer;
   text-decoration: none;
 }
@@ -245,11 +322,26 @@
   color: #0F172A;
   border-bottom: 1px solid #CBD5E1;
   padding-bottom: 2px;
-  transition: color 150ms ease, border-color 150ms ease;
+  transition: color 160ms var(--ease-editorial), border-color 160ms var(--ease-editorial);
   text-decoration: none;
 }
 
 .link-editorial:hover {
   color: #1D4ED8;
   border-bottom-color: #1D4ED8;
+}
+
+/* 尊重使用者減少動態偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

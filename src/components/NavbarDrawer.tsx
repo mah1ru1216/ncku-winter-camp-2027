@@ -47,7 +47,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
             to="/"
             id="nav-brand-link"
             onClick={onClose}
-            className="inline-flex items-center gap-3.5 text-left group no-underline"
+            className="inline-flex items-center gap-3.5 text-left group no-underline min-h-[44px]"
           >
             <div
               className={`w-10 h-10 shrink-0 rounded-[4px] flex items-center justify-center overflow-hidden ${
@@ -71,7 +71,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
             </div>
 
             <div className="flex flex-col">
-              <span className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors tracking-[-0.01em] leading-snug">
+              <span className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors tracking-[-0.015em] leading-snug">
                 {SITE_META.title}
               </span>
               <span className="text-[12px] text-[#64748B] leading-tight mt-0.5">
@@ -80,7 +80,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
             </div>
           </Link>
 
-          {/* 右側：全裝置統一使用俐落漢堡按鈕（#0F172A）收合 9 個分頁 */}
+          {/* 右側：全裝置統一漢堡按鈕（>=44×44px 觸控目標） */}
           <button
             type="button"
             id="nav-hamburger-btn"
@@ -88,9 +88,9 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
             aria-label="開啟網站導覽選單"
             aria-expanded={isOpen}
             aria-controls="site-navigation-drawer"
-            className="inline-flex items-center gap-2.5 h-10 px-3.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#F8FAFC] text-[#0F172A] hover:text-[#1D4ED8] transition-colors cursor-pointer group"
+            className="inline-flex items-center justify-center gap-2.5 min-h-[44px] min-w-[44px] px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] active:translate-y-[1px] text-[#0F172A] hover:text-[#1D4ED8] transition-all duration-150 cursor-pointer group"
           >
-            <span className="tabular-digits text-[11px] font-medium tracking-[0.08em] text-[#0F172A] group-hover:text-[#1D4ED8] hidden sm:inline">
+            <span className="tabular-digits text-[11px] font-bold tracking-[0.08em] text-[#0F172A] group-hover:text-[#1D4ED8] hidden sm:inline">
               MENU
             </span>
             <svg
@@ -101,9 +101,9 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
-              <line x1="2" y1="4.5" x2="16" y2="4.5" stroke="currentColor" strokeWidth="1.6" />
-              <line x1="2" y1="9" x2="16" y2="9" stroke="currentColor" strokeWidth="1.6" />
-              <line x1="2" y1="13.5" x2="16" y2="13.5" stroke="currentColor" strokeWidth="1.6" />
+              <line x1="2" y1="4.5" x2="16" y2="4.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+              <line x1="2" y1="9" x2="16" y2="9" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+              <line x1="2" y1="13.5" x2="16" y2="13.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
             </svg>
           </button>
         </div>
@@ -115,7 +115,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
           id="nav-drawer-backdrop"
           onClick={onClose}
           aria-hidden="true"
-          className="fixed inset-0 z-50 bg-[#0F172A]/35 transition-opacity"
+          className="fixed inset-0 z-50 bg-[#0F172A]/35 transition-opacity duration-200"
         />
       )}
 
@@ -126,17 +126,17 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
         aria-modal="true"
         aria-label="網站分頁導覽選單"
         aria-hidden={!isOpen}
-        className={`fixed top-0 right-0 bottom-0 z-[60] w-[min(360px,88vw)] bg-[#FFFFFF] border-l border-[#E2E8F0] flex flex-col transition-transform duration-200 ease-out ${
+        className={`fixed top-0 right-0 bottom-0 z-[60] w-[min(368px,88vw)] bg-[#FFFFFF] border-l border-[#E2E8F0] flex flex-col transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
         }`}
       >
-        {/* 抽屜頂部標題與深色 ✕ 關閉鈕 */}
+        {/* 抽屜頂部標題與深色 ✕ 關閉鈕（44×44px 觸控目標） */}
         <div className="h-16 sm:h-[72px] px-6 flex items-center justify-between border-b border-[#E2E8F0] bg-[#FFFFFF] shrink-0">
           <div className="flex flex-col">
-            <span className="tabular-digits text-[11px] tracking-[0.08em] text-[#64748B]">
+            <span className="tabular-digits text-[11px] font-bold tracking-[0.08em] text-[#64748B]">
               DIRECTORY / 08 PAGES
             </span>
-            <span className="text-[13px] font-semibold text-[#0F172A] mt-0.5">
+            <span className="tabular-digits text-[13px] font-bold text-[#0F172A] mt-0.5">
               {SITE_META.campCode}
             </span>
           </div>
@@ -146,7 +146,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
             onClick={onClose}
             aria-label="關閉導覽選單"
             tabIndex={isOpen ? 0 : -1}
-            className="w-9 h-9 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#1D4ED8] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] active:translate-y-[1px] text-[#0F172A] hover:text-[#1D4ED8] flex items-center justify-center transition-colors cursor-pointer"
           >
             <svg
               width="14"
@@ -156,13 +156,13 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
-              <line x1="2" y1="2" x2="12" y2="12" stroke="currentColor" strokeWidth="1.6" />
-              <line x1="12" y1="2" x2="2" y2="12" stroke="currentColor" strokeWidth="1.6" />
+              <line x1="2" y1="2" x2="12" y2="12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+              <line x1="12" y1="2" x2="2" y2="12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
             </svg>
           </button>
         </div>
 
-        {/* 9 個分頁清單：1px #E2E8F0 細線分隔，現役頁 #EFF6FF 底色 + 左側 3px #1D4ED8 豎條 + #1D4ED8 文字 */}
+        {/* 8 個分頁清單：1px #E2E8F0 細線分隔，現役頁 #EFF6FF 底色 + 左側 3px #1D4ED8 豎條 + #1D4ED8 文字 */}
         <nav className="flex-1 overflow-y-auto bg-[#FFFFFF]" aria-label="主要分頁清單">
           <ul className="list-none m-0 p-0 divide-y divide-[#E2E8F0] border-b border-[#E2E8F0]">
             {NAV_ITEMS.map((item) => {
@@ -179,7 +179,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
                     tabIndex={isOpen ? 0 : -1}
                     onClick={onClose}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`relative flex items-center justify-between px-6 py-4 no-underline transition-colors ${
+                    className={`relative flex items-center justify-between min-h-[54px] px-6 py-3.5 no-underline transition-colors ${
                       isActive
                         ? 'bg-[#EFF6FF] text-[#1D4ED8]'
                         : 'bg-[#FFFFFF] text-[#0F172A] hover:bg-[#F8FAFC] hover:text-[#1D4ED8]'
@@ -196,7 +196,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
                     <div className="flex items-baseline gap-3.5">
                       <span
                         className={`tabular-digits text-[12px] ${
-                          isActive ? 'text-[#1D4ED8] font-semibold' : 'text-[#64748B]'
+                          isActive ? 'text-[#1D4ED8] font-bold' : 'text-[#64748B] font-medium'
                         }`}
                       >
                         {item.code}
@@ -208,7 +208,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
 
                     <span
                       className={`tabular-digits text-[10px] tracking-[0.06em] ${
-                        isActive ? 'text-[#1D4ED8] font-medium' : 'text-[#64748B]'
+                        isActive ? 'text-[#1D4ED8] font-bold' : 'text-[#64748B]'
                       }`}
                     >
                       {item.englishLabel}
@@ -222,7 +222,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
 
         {/* 抽屜底部活動日期簡註 */}
         <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] shrink-0">
-          <div className="tabular-digits text-[11px] text-[#475569]">
+          <div className="tabular-digits text-[11px] font-bold text-[#475569]">
             DATE · 2027.02.01 (MON) — 02.03 (WED)
           </div>
           <div className="text-[12px] text-[#64748B] mt-1">

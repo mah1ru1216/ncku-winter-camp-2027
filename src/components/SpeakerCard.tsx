@@ -10,7 +10,7 @@ export const SpeakerCard: React.FC<SpeakerCardProps> = ({ speaker, indexNumber }
   const avatarSrc = resolveAssetUrl(speaker.avatarUrl);
 
   return (
-    <article className="flex flex-col h-full bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-5">
+    <article className="editorial-card group flex flex-col h-full p-5">
       {/* 1:1 正方形微圓角 (6px) 教授頭像框：鎖定 aspect-ratio: 1/1，object-cover object-top */}
       <div
         className={`w-full aspect-square rounded-[6px] bg-[#F1F5F9] overflow-hidden relative ${
@@ -28,7 +28,7 @@ export const SpeakerCard: React.FC<SpeakerCardProps> = ({ speaker, indexNumber }
                 ? { objectPosition: speaker.avatarPosition }
                 : undefined
             }
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-top transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
           />
         ) : (
           <div className="w-full h-full p-3 flex flex-col justify-between">

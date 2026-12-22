@@ -198,7 +198,7 @@ export const ContactPage: React.FC = () => {
                   type="button"
                   id="contact-map-zoom-btn"
                   onClick={() => setMapLightboxOpen(true)}
-                  className="shrink-0 px-3 py-1.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:text-[#1D4ED8] text-[12px] font-bold text-[#0F172A] transition-colors cursor-pointer"
+                  className="shrink-0 min-h-[40px] px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] text-[12.5px] font-bold text-[#0F172A] transition-colors cursor-pointer"
                 >
                   放大檢視 ↗
                 </button>
@@ -215,7 +215,7 @@ export const ContactPage: React.FC = () => {
                 <img
                   src={campusMapSrc}
                   alt="國立成功大學光復校區與管理學院動線地圖"
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
                 />
               </button>
 
@@ -251,7 +251,7 @@ export const ContactPage: React.FC = () => {
                 id="contact-map-lightbox-close"
                 onClick={() => setMapLightboxOpen(false)}
                 aria-label="關閉地圖大圖檢視"
-                className="w-8 h-8 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#1D4ED8] flex items-center justify-center transition-colors cursor-pointer font-bold text-[13px]"
+                className="w-11 h-11 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#1D4ED8] flex items-center justify-center transition-colors cursor-pointer font-bold text-[14px]"
               >
                 ✕
               </button>

@@ -39,7 +39,7 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
             id={day.id}
             className="border border-[#CBD5E1] rounded-[8px] overflow-hidden bg-[#FFFFFF]"
           >
-            {/* 手風琴日期標題列：展開中左側加 3px #1D4ED8 豎條並維持 #FFFFFF 底，收合時微灰 #F8FAFC */}
+            {/* 手風琴日期標題列：>=56px 觸控高度，展開左側 3px #1D4ED8 豎條 */}
             <button
               type="button"
               id={`schedule-toggle-${day.id}`}
@@ -48,7 +48,7 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
               }}
               aria-expanded={isOpen}
               aria-controls={`schedule-panel-${day.id}`}
-              className={`relative w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left transition-colors ${
+              className={`relative w-full min-h-[58px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left transition-colors ${
                 filterDayId ? 'cursor-default' : 'cursor-pointer'
               } ${
                 isOpen
@@ -56,7 +56,6 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
                   : 'bg-[#FFFFFF] hover:bg-[#F8FAFC]'
               }`}
             >
-              {/* 展開狀態左側 3px #1D4ED8 豎條 */}
               {isOpen && (
                 <span
                   aria-hidden="true"
@@ -66,12 +65,12 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
 
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span
-                  className={`tabular-digits text-[13px] ${
-                    isOpen ? 'text-[#1D4ED8]' : 'text-[#64748B]'
+                  className={`tabular-digits text-[12px] inline-block transition-transform duration-200 ${
+                    isOpen ? 'text-[#1D4ED8] rotate-90' : 'text-[#64748B] rotate-0'
                   }`}
                   aria-hidden="true"
                 >
-                  {isOpen ? '▼' : '▶'}
+                  ▶
                 </span>
                 <span
                   className={`tabular-digits text-[16px] sm:text-[17px] font-bold ${
@@ -87,7 +86,7 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
 
               {!filterDayId && (
                 <span
-                  className={`tabular-digits text-[11px] font-medium tracking-[0.06em] shrink-0 hidden sm:inline ${
+                  className={`tabular-digits text-[12px] font-semibold tracking-[0.04em] shrink-0 hidden sm:inline ${
                     isOpen ? 'text-[#1D4ED8]' : 'text-[#64748B]'
                   }`}
                 >
@@ -96,9 +95,13 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
               )}
             </button>
 
-            {/* 展開之 1px #CBD5E1 格線課表：表頭 #F1F5F9、課程列 #FFFFFF（時間粗體 #1D4ED8）、休息／午餐列 #F8FAFC + #64748B */}
-            {isOpen && (
-              <div id={`schedule-panel-${day.id}`} className="bg-[#FFFFFF]">
+            {/* 平滑 CSS Grid 展開容器 */}
+            <div
+              id={`schedule-panel-${day.id}`}
+              className="accordion-content bg-[#FFFFFF]"
+              data-open={isOpen}
+            >
+              <div className="accordion-inner">
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left min-w-[540px]">
                     <thead>
@@ -130,7 +133,7 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
                           className={
                             session.isBreak
                               ? 'bg-[#F8FAFC]'
-                              : 'bg-[#FFFFFF] hover:bg-[#EFF6FF]/45 transition-colors'
+                              : 'bg-[#FFFFFF] hover:bg-[#EFF6FF]/50 transition-colors'
                           }
                         >
                           <td
@@ -180,7 +183,7 @@ export const ScheduleAccordion: React.FC<ScheduleAccordionProps> = ({
                   </div>
                 )}
               </div>
-            )}
+            </div>
           </div>
         );
       })}

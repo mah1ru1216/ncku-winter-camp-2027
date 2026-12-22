@@ -32,15 +32,26 @@ export const SpeakersPage: React.FC = () => {
                   <ul className="list-none m-0 p-0 divide-y divide-[#DCE3EE]">
                     {SPEAKERS.map((speaker, idx) => (
                       <li key={speaker.id}>
-                        <a
-                          href={`#speaker-dossier-${speaker.id}`}
-                          className="py-2.5 flex items-baseline gap-3 text-[13.5px] text-[#334155] hover:text-[#1D4ED8] transition-colors no-underline"
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const prefersReducedMotion = window.matchMedia(
+                              '(prefers-reduced-motion: reduce)',
+                            ).matches;
+                            document
+                              .getElementById(`speaker-dossier-${speaker.id}`)
+                              ?.scrollIntoView({
+                                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                                block: 'start',
+                              });
+                          }}
+                          className="w-full py-2.5 flex items-baseline gap-3 text-left text-[13.5px] text-[#334155] hover:text-[#1D4ED8] transition-colors bg-transparent border-0 cursor-pointer"
                         >
                           <span className="tabular-digits text-[11px] font-bold text-[#1D4ED8]">
                             0{idx + 1}
                           </span>
                           <span className="font-bold">{speaker.name}</span>
-                        </a>
+                        </button>
                       </li>
                     ))}
                   </ul>

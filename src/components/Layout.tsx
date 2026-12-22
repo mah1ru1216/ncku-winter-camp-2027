@@ -27,7 +27,15 @@ export const Layout: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#334155]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:px-4 focus:py-2.5 focus:rounded-[6px] focus:bg-[#1E3A8A] focus:text-[#FFFFFF] focus:text-[14px] focus:font-bold"
+        onClick={(e) => {
+          e.preventDefault();
+          const mainEl = document.getElementById('main-content');
+          if (mainEl) {
+            mainEl.focus();
+            mainEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+          }
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:px-4 focus:py-2.5 focus:rounded-[4px] focus:bg-[#0F296B] focus:text-[#FFFFFF] focus:text-[14px] focus:font-bold"
       >
         跳至主要內容
       </a>
@@ -38,7 +46,7 @@ export const Layout: React.FC = () => {
         onClose={() => setDrawerOpen(false)}
       />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
 

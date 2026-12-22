@@ -376,7 +376,7 @@ export const SPEAKERS: SpeakerProfile[] = [
     highlight: {
       title: '個人履歷摘述｜帶學生挑戰鐵路難題',
       content:
-        '王逸琳教授是成大航太系學士，跨至作業研究/工業工程領域，曾在日本富士通研究所設計光纖網路的路由演算法，也在新加坡參與亞太空運物流研究。2010–2019十年間，他七度帶領剛入學的碩士生參加國際鐵路應用解題競賽，獲得七次獎項。',
+        '王逸琳教授是成大航太系學士，跨至作業研究／工業工程領域，曾在日本富士通研究所設計光纖網路的路由演算法，也在新加坡參與亞太空運物流研究。2010–2019 十年間，他七度帶領剛入學的碩士生參加國際鐵路應用解題競賽，獲得七次獎項。',
       link: {
         label: 'INFORMS解題競賽',
         url: 'https://news-secr.ncku.edu.tw/p/404-1037-200069.php',
@@ -492,7 +492,7 @@ export const REGISTRATION_INFO = {
     },
     {
       id: 'teacher',
-      accentColor: '#1E3A8A',
+      accentColor: '#0F296B',
       label: '高中教師',
       metric: '免費',
       metricUnit: '免報名費',
@@ -552,7 +552,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     code: 'Q04',
     question: '可以看看上一屆的活動嗎？',
     answer:
-      '可以，歡迎前往站內「2026 營隊介紹」分頁，查看上一屆營隊的活動照片預留區、課程主軸與現場紀實。',
+      '可以，歡迎前往站內「2026 營隊介紹」分頁，觀看課程介紹影片、上屆活動照片與 Instagram 活動紀錄。',
     internalLink: {
       label: '前往 2026 營隊介紹 →',
       path: '/archive-2026',

@@ -17,7 +17,11 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
   const location = useLocation();
   const emblemSrc = resolveAssetUrl(SITE_META.emblemImageUrl);
 
-  // Esc 鍵關閉抽屜選單 + 開啟期間鎖定背景捲動
+  const currentNav =
+    NAV_ITEMS.find((item) =>
+      item.path === '/' ? location.pathname === '/' : location.pathname.startsWith(item.path)
+    ) ?? NAV_ITEMS[0];
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -39,10 +43,12 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
 
   return (
     <>
-      {/* 頂部固定導覽列：實色純白 #FFFFFF + 底部 1px #E2E8F0 細線 */}
-      <header className="sticky top-0 z-40 w-full bg-[#FFFFFF] border-b border-[#E2E8F0]">
-        <div className="swiss-container h-16 sm:h-[72px] flex items-center justify-between gap-4">
-          {/* 左側：成功大學校徽 + 營隊名稱與副標 */}
+      {/* 瑞士建築頂部導覽列：頂端 3px 深海軍藍結構條 ＋ 純白實底 ＋ 1px #DCE3EE 底線 */}
+      <header className="sticky top-0 z-40 w-full bg-[#FFFFFF] border-b border-[#DCE3EE]">
+        <div aria-hidden="true" className="h-[3px] w-full bg-[#0F296B]" />
+
+        <div className="swiss-container h-16 sm:h-[68px] flex items-center justify-between gap-4">
+          {/* 左側：校徽＋營隊名稱 */}
           <Link
             to="/"
             id="nav-brand-link"
@@ -50,10 +56,10 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
             className="inline-flex items-center gap-3.5 text-left group no-underline min-h-[44px]"
           >
             <div
-              className={`w-10 h-10 shrink-0 rounded-[4px] flex items-center justify-center overflow-hidden ${
+              className={`w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-[4px] flex items-center justify-center overflow-hidden ${
                 emblemSrc
                   ? 'bg-[#FFFFFF]'
-                  : 'bg-[#F1F5F9] border border-dashed border-[#94A3B8]'
+                  : 'bg-[#F1F4F8] border border-dashed border-[#94A3B8]'
               }`}
               aria-label="國立成功大學校徽"
             >
@@ -64,79 +70,90 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
                   className="w-full h-full object-contain"
                 />
               ) : (
-                <span className="tabular-digits text-[10px] leading-tight text-[#475569] tracking-wider text-center select-none">
-                  校徽
-                </span>
+                <span className="tabular-digits text-[10px] text-[#475569]">校徽</span>
               )}
             </div>
 
             <div className="flex flex-col">
-              <span className="text-[16px] sm:text-[17px] font-bold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors tracking-[-0.015em] leading-snug">
+              <span className="text-[16px] sm:text-[17px] font-black text-[#0B1220] group-hover:text-[#1D4ED8] transition-colors tracking-[-0.02em] leading-tight">
                 {SITE_META.title}
               </span>
-              <span className="text-[12px] text-[#64748B] leading-tight mt-0.5">
+              <span className="text-[11.5px] font-medium text-[#5B677A] leading-tight mt-0.5">
                 {SITE_META.subtitle}
               </span>
             </div>
           </Link>
 
-          {/* 右側：全裝置統一漢堡按鈕（>=44×44px 觸控目標） */}
-          <button
-            type="button"
-            id="nav-hamburger-btn"
-            onClick={onOpen}
-            aria-label="開啟網站導覽選單"
-            aria-expanded={isOpen}
-            aria-controls="site-navigation-drawer"
-            className="inline-flex items-center justify-center gap-2.5 min-h-[44px] min-w-[44px] px-3.5 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] active:translate-y-[1px] text-[#0F172A] hover:text-[#1D4ED8] transition-all duration-150 cursor-pointer group"
-          >
-            <span className="tabular-digits text-[11px] font-bold tracking-[0.08em] text-[#0F172A] group-hover:text-[#1D4ED8] hidden sm:inline">
-              MENU
-            </span>
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
+          {/* 右側：目前頁面索引座標（桌機顯示）＋ 全裝置漢堡選單按鈕（>=44×44px） */}
+          <div className="flex items-center gap-4">
+            <div className="hidden md:flex items-center gap-2.5 pr-4 border-r border-[#DCE3EE]">
+              <span className="tabular-digits text-[11px] font-bold text-[#1D4ED8]">
+                {currentNav.code}
+              </span>
+              <span className="text-[12.5px] font-bold text-[#0B1220]">
+                {currentNav.label}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              id="nav-hamburger-btn"
+              onClick={onOpen}
+              aria-label="開啟網站導覽選單"
+              aria-expanded={isOpen}
+              aria-controls="site-navigation-drawer"
+              className="inline-flex items-center justify-center gap-2.5 min-h-[44px] min-w-[44px] px-3.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#0F296B] hover:bg-[#0F296B] text-[#0B1220] hover:text-[#FFFFFF] active:translate-y-[1px] transition-all duration-150 cursor-pointer group"
             >
-              <line x1="2" y1="4.5" x2="16" y2="4.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-              <line x1="2" y1="9" x2="16" y2="9" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-              <line x1="2" y1="13.5" x2="16" y2="13.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-            </svg>
-          </button>
+              <span className="tabular-digits text-[11.5px] font-bold tracking-[0.1em] hidden sm:inline">
+                目錄
+              </span>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 18 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <line x1="2" y1="4.5" x2="16" y2="4.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                <line x1="2" y1="9" x2="16" y2="9" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                <line x1="2" y1="13.5" x2="16" y2="13.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* 點擊遮罩關閉：半透明深灰 rgba(15, 23, 42, 0.35)，不使用毛玻璃 */}
+      {/* 點擊遮罩關閉 */}
       {isOpen && (
         <div
           id="nav-drawer-backdrop"
           onClick={onClose}
           aria-hidden="true"
-          className="fixed inset-0 z-50 bg-[#0F172A]/35 transition-opacity duration-200"
+          className="fixed inset-0 z-50 bg-[#0B1220]/40 transition-opacity duration-200"
         />
       )}
 
-      {/* 右側平滑展開抽屜：純實色 #FFFFFF，左緣 1px #E2E8F0 細線，高 z-index */}
+      {/* 展覽目錄風格右側抽屜（420px 寬、頂部深海軍藍條、大號建築索引） */}
       <aside
         id="site-navigation-drawer"
         role="dialog"
         aria-modal="true"
         aria-label="網站分頁導覽選單"
         aria-hidden={!isOpen}
-        className={`fixed top-0 right-0 bottom-0 z-[60] w-[min(368px,88vw)] bg-[#FFFFFF] border-l border-[#E2E8F0] flex flex-col transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed top-0 right-0 bottom-0 z-[60] w-[min(420px,92vw)] bg-[#FFFFFF] border-l border-[#DCE3EE] flex flex-col transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
         }`}
       >
-        {/* 抽屜頂部標題與深色 ✕ 關閉鈕（44×44px 觸控目標） */}
-        <div className="h-16 sm:h-[72px] px-6 flex items-center justify-between border-b border-[#E2E8F0] bg-[#FFFFFF] shrink-0">
+        <div aria-hidden="true" className="h-[4px] w-full bg-[#0F296B] shrink-0" />
+
+        {/* 抽屜頂部標題與 ✕ 關閉鈕 */}
+        <div className="h-16 sm:h-[72px] px-6 sm:px-7 flex items-center justify-between border-b border-[#DCE3EE] bg-[#FFFFFF] shrink-0">
           <div className="flex flex-col">
-            <span className="tabular-digits text-[11px] font-bold tracking-[0.08em] text-[#64748B]">
-              DIRECTORY / 08 PAGES
+            <span className="tabular-digits text-[11px] font-bold tracking-[0.1em] text-[#1D4ED8]">
+              INDEX · 08 PAGES
             </span>
-            <span className="tabular-digits text-[13px] font-bold text-[#0F172A] mt-0.5">
+            <span className="tabular-digits text-[13px] font-bold text-[#0B1220] mt-0.5">
               {SITE_META.campCode}
             </span>
           </div>
@@ -146,7 +163,7 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
             onClick={onClose}
             aria-label="關閉導覽選單"
             tabIndex={isOpen ? 0 : -1}
-            className="w-11 h-11 rounded-[6px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#1D4ED8] hover:bg-[#EFF6FF] active:translate-y-[1px] text-[#0F172A] hover:text-[#1D4ED8] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#0F296B] hover:bg-[#0F296B] text-[#0B1220] hover:text-[#FFFFFF] flex items-center justify-center transition-colors cursor-pointer"
           >
             <svg
               width="14"
@@ -162,9 +179,9 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
           </button>
         </div>
 
-        {/* 8 個分頁清單：1px #E2E8F0 細線分隔，現役頁 #EFF6FF 底色 + 左側 3px #1D4ED8 豎條 + #1D4ED8 文字 */}
+        {/* 8 項展覽目錄清單 */}
         <nav className="flex-1 overflow-y-auto bg-[#FFFFFF]" aria-label="主要分頁清單">
-          <ul className="list-none m-0 p-0 divide-y divide-[#E2E8F0] border-b border-[#E2E8F0]">
+          <ul className="list-none m-0 p-0 divide-y divide-[#DCE3EE] border-b border-[#DCE3EE]">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.path === '/'
@@ -179,40 +196,47 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
                     tabIndex={isOpen ? 0 : -1}
                     onClick={onClose}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`relative flex items-center justify-between min-h-[54px] px-6 py-3.5 no-underline transition-colors ${
+                    className={`relative flex items-center justify-between min-h-[60px] px-6 sm:px-7 py-4 no-underline transition-colors group ${
                       isActive
                         ? 'bg-[#EFF6FF] text-[#1D4ED8]'
-                        : 'bg-[#FFFFFF] text-[#0F172A] hover:bg-[#F8FAFC] hover:text-[#1D4ED8]'
+                        : 'bg-[#FFFFFF] text-[#0B1220] hover:bg-[#F7F8FA] hover:text-[#1D4ED8]'
                     }`}
                   >
-                    {/* 目前所在頁左側 3px 深工程藍豎條標記 */}
                     {isActive && (
                       <span
-                        className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#1D4ED8]"
+                        className="absolute left-0 top-0 bottom-0 w-[4px] bg-[#1D4ED8]"
                         aria-hidden="true"
                       />
                     )}
 
-                    <div className="flex items-baseline gap-3.5">
+                    <div className="flex items-baseline gap-4">
                       <span
-                        className={`tabular-digits text-[12px] ${
-                          isActive ? 'text-[#1D4ED8] font-bold' : 'text-[#64748B] font-medium'
+                        className={`tabular-digits text-[15px] font-black ${
+                          isActive ? 'text-[#1D4ED8]' : 'text-[#94A3B8] group-hover:text-[#1D4ED8]'
                         }`}
                       >
                         {item.code}
                       </span>
-                      <span className={`text-[15px] ${isActive ? 'font-bold' : 'font-medium'}`}>
+                      <span className={`text-[16px] ${isActive ? 'font-black' : 'font-bold'}`}>
                         {item.label}
                       </span>
                     </div>
 
-                    <span
-                      className={`tabular-digits text-[10px] tracking-[0.06em] ${
-                        isActive ? 'text-[#1D4ED8] font-bold' : 'text-[#64748B]'
-                      }`}
-                    >
-                      {item.englishLabel}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`tabular-digits text-[10px] font-bold tracking-[0.08em] ${
+                          isActive ? 'text-[#1D4ED8]' : 'text-[#5B677A]'
+                        }`}
+                      >
+                        {item.englishLabel}
+                      </span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]"
+                        />
+                      )}
+                    </div>
                   </Link>
                 </li>
               );
@@ -220,12 +244,12 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
           </ul>
         </nav>
 
-        {/* 抽屜底部活動日期簡註 */}
-        <div className="px-6 py-4 border-t border-[#E2E8F0] bg-[#F8FAFC] shrink-0">
-          <div className="tabular-digits text-[11px] font-bold text-[#475569]">
-            DATE · 2027.02.01 (MON) — 02.03 (WED)
+        {/* 抽屜底部建築座標註記 */}
+        <div className="px-6 sm:px-7 py-4 border-t border-[#DCE3EE] bg-[#F7F8FA] shrink-0">
+          <div className="tabular-digits text-[11px] font-bold text-[#0F296B] tracking-[0.04em]">
+            2027.02.01 (MON) — 02.03 (WED)
           </div>
-          <div className="text-[12px] text-[#64748B] mt-1">
+          <div className="text-[12px] text-[#5B677A] mt-1">
             國立成功大學管理學院 · 臺南光復校區
           </div>
         </div>

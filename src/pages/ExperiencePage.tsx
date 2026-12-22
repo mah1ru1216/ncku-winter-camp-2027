@@ -84,7 +84,7 @@ export const ExperiencePage: React.FC = () => {
         <div className="swiss-container">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-3 pt-12 pb-4 lg:py-16 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24">
+              <div className="lg:sticky lg:top-28">
                 <div className="tabular-digits text-[11px] font-bold tracking-[0.1em] text-[#1D4ED8] uppercase">
                   PERSPECTIVES · 兩種參與視角
                 </div>
@@ -153,7 +153,7 @@ export const ExperiencePage: React.FC = () => {
         <div className="swiss-container">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-3 pt-12 pb-4 lg:py-16 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24 space-y-5">
+              <div className="lg:sticky lg:top-28 space-y-5">
                 <div>
                   <div className="tabular-digits text-[11px] font-bold tracking-[0.1em] text-[#1D4ED8] uppercase">
                     DAILY ROADMAP · 三日學習路線
@@ -203,7 +203,7 @@ export const ExperiencePage: React.FC = () => {
         <div className="swiss-container">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-3 pt-12 pb-4 lg:py-16 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24">
+              <div className="lg:sticky lg:top-28">
                 <div className="tabular-digits text-[11px] font-bold tracking-[0.1em] text-[#1D4ED8] uppercase">
                   CURRICULUM MODULES · 核心課程模組
                 </div>

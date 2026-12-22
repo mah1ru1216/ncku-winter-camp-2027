@@ -19,7 +19,7 @@ export const SpeakersPage: React.FC = () => {
         <div className="swiss-container">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <aside className="lg:col-span-3 pt-12 pb-4 lg:py-16 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24 space-y-6">
+              <div className="lg:sticky lg:top-28 space-y-6">
                 <div>
                   <div className="tabular-digits text-[11px] font-bold tracking-[0.1em] text-[#1D4ED8] uppercase">
                     KEYNOTE &amp; FEATURED FACULTY · 五位主講者
@@ -62,7 +62,7 @@ export const SpeakersPage: React.FC = () => {
                   <article
                     key={speaker.id}
                     id={`speaker-dossier-${speaker.id}`}
-                    className="scroll-mt-24 bg-[#FFFFFF] border border-[#DCE3EE] border-t-2 border-t-[#0B1220] rounded-[4px] overflow-hidden"
+                    className="scroll-mt-28 bg-[#FFFFFF] border border-[#DCE3EE] border-t-2 border-t-[#0B1220] rounded-[4px] overflow-hidden"
                   >
                     {/* 檔案編號頂部資訊條 */}
                     <div className="px-6 py-3 bg-[#F7F8FA] border-b border-[#DCE3EE] flex flex-wrap items-center justify-between gap-2">
@@ -205,7 +205,7 @@ export const SpeakersPage: React.FC = () => {
           <div className="swiss-container">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-3 pt-12 pb-4 lg:py-16 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-                <div className="lg:sticky lg:top-24">
+                <div className="lg:sticky lg:top-28">
                   <div className="tabular-digits text-[11px] font-bold tracking-[0.1em] text-[#5B677A] uppercase">
                     SESSION FACULTY · 專題課程師資
                   </div>

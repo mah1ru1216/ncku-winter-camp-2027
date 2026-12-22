@@ -19,7 +19,7 @@ export const RegistrationPage: React.FC = () => {
         <div className="swiss-container">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-3 pt-12 pb-4 lg:py-16 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24 space-y-4">
+              <div className="lg:sticky lg:top-28 space-y-4">
                 <div className="tabular-digits text-[11px] font-bold tracking-[0.1em] text-[#1D4ED8] uppercase">
                   UNIFIED APPLICATION
                 </div>
@@ -47,7 +47,7 @@ export const RegistrationPage: React.FC = () => {
         <div className="swiss-container">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-3 pt-12 pb-4 lg:py-16 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24 space-y-4">
+              <div className="lg:sticky lg:top-28 space-y-4">
                 <div className="tabular-digits text-[11px] font-bold tracking-[0.1em] text-[#5B677A] uppercase">
                   BEFORE YOU APPLY
                 </div>

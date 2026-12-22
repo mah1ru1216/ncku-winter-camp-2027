@@ -43,20 +43,20 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
 
   return (
     <>
-      {/* 瑞士建築頂部導覽列：頂端 3px 深海軍藍結構條 ＋ 純白實底 ＋ 1px #DCE3EE 底線 */}
+      {/* 瑞士建築頂部導覽列：頂端 4px 深海軍藍結構條 ＋ 純白實底 ＋ 1px #DCE3EE 底線 */}
       <header className="sticky top-0 z-40 w-full bg-[#FFFFFF] border-b border-[#DCE3EE]">
-        <div aria-hidden="true" className="h-[3px] w-full bg-[#0F296B]" />
+        <div aria-hidden="true" className="h-[4px] w-full bg-[#0F296B]" />
 
-        <div className="swiss-container h-16 sm:h-[68px] flex items-center justify-between gap-4">
+        <div className="swiss-container h-[76px] sm:h-[88px] flex items-center justify-between gap-4">
           {/* 左側：校徽＋營隊名稱 */}
           <Link
             to="/"
             id="nav-brand-link"
             onClick={onClose}
-            className="inline-flex items-center gap-3.5 text-left group no-underline min-h-[44px]"
+            className="inline-flex items-center gap-3.5 sm:gap-4 text-left group no-underline min-h-[48px]"
           >
             <div
-              className={`w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-[4px] flex items-center justify-center overflow-hidden ${
+              className={`w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-[4px] flex items-center justify-center overflow-hidden ${
                 emblemSrc
                   ? 'bg-[#FFFFFF]'
                   : 'bg-[#F1F4F8] border border-dashed border-[#94A3B8]'
@@ -70,27 +70,27 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
                   className="w-full h-full object-contain"
                 />
               ) : (
-                <span className="tabular-digits text-[10px] text-[#475569]">校徽</span>
+                <span className="tabular-digits text-[11px] text-[#475569]">校徽</span>
               )}
             </div>
 
             <div className="flex flex-col">
-              <span className="text-[16px] sm:text-[17px] font-black text-[#0B1220] group-hover:text-[#1D4ED8] transition-colors tracking-[-0.02em] leading-tight">
+              <span className="text-[20px] sm:text-[24px] font-black text-[#0B1220] group-hover:text-[#1D4ED8] transition-colors tracking-[-0.02em] leading-tight">
                 {SITE_META.title}
               </span>
-              <span className="text-[11.5px] font-medium text-[#5B677A] leading-tight mt-0.5">
+              <span className="text-[13px] sm:text-[14.5px] font-medium text-[#5B677A] leading-tight mt-1">
                 {SITE_META.subtitle}
               </span>
             </div>
           </Link>
 
-          {/* 右側：目前頁面索引座標（桌機顯示）＋ 全裝置漢堡選單按鈕（>=44×44px） */}
-          <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-2.5 pr-4 border-r border-[#DCE3EE]">
-              <span className="tabular-digits text-[11px] font-bold text-[#1D4ED8]">
+          {/* 右側：目前頁面索引座標（桌機顯示）＋ 全裝置漢堡選單按鈕（>=48×48px） */}
+          <div className="flex items-center gap-5">
+            <div className="hidden md:flex items-center gap-2.5 pr-5 border-r border-[#DCE3EE]">
+              <span className="tabular-digits text-[13px] font-bold text-[#1D4ED8]">
                 {currentNav.code}
               </span>
-              <span className="text-[12.5px] font-bold text-[#0B1220]">
+              <span className="text-[15px] font-bold text-[#0B1220]">
                 {currentNav.label}
               </span>
             </div>
@@ -102,14 +102,14 @@ export const NavbarDrawer: React.FC<NavbarDrawerProps> = ({
               aria-label="開啟網站導覽選單"
               aria-expanded={isOpen}
               aria-controls="site-navigation-drawer"
-              className="inline-flex items-center justify-center gap-2.5 min-h-[44px] min-w-[44px] px-3.5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#0F296B] hover:bg-[#0F296B] text-[#0B1220] hover:text-[#FFFFFF] active:translate-y-[1px] transition-all duration-150 cursor-pointer group"
+              className="inline-flex items-center justify-center gap-2.5 min-h-[48px] min-w-[48px] px-4 sm:px-5 rounded-[4px] bg-[#FFFFFF] border border-[#CBD5E1] hover:border-[#0F296B] hover:bg-[#0F296B] text-[#0B1220] hover:text-[#FFFFFF] active:translate-y-[1px] transition-all duration-150 cursor-pointer group"
             >
-              <span className="tabular-digits text-[11.5px] font-bold tracking-[0.1em] hidden sm:inline">
+              <span className="tabular-digits text-[14px] font-bold tracking-[0.1em] hidden sm:inline">
                 目錄
               </span>
               <svg
-                width="18"
-                height="18"
+                width="22"
+                height="22"
                 viewBox="0 0 18 18"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"

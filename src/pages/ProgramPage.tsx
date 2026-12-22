@@ -32,7 +32,7 @@ export const ProgramPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* 左側 3/12 黏性日期切換與報到須知欄 */}
             <aside className="lg:col-span-3 py-10 lg:py-16 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24 space-y-8">
+              <div className="lg:sticky lg:top-28 space-y-8">
                 {/* 日期快速切換頁籤列 */}
                 <div>
                   <div className="tabular-digits text-[11px] font-bold tracking-[0.1em] text-[#5B677A] uppercase mb-3">

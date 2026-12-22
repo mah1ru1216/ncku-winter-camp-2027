@@ -135,7 +135,7 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* 左 3/12 黏滯章節側欄 */}
             <div className="lg:col-span-3 py-12 lg:py-20 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24">
+              <div className="lg:sticky lg:top-28">
                 <div className="tabular-digits text-[12px] font-black tracking-[0.1em] text-[#1D4ED8]">
                   01 / EXPERIENCE
                 </div>
@@ -234,7 +234,7 @@ export const HomePage: React.FC = () => {
         <div className="swiss-container">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-3 py-12 lg:py-20 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24">
+              <div className="lg:sticky lg:top-28">
                 <div className="tabular-digits text-[12px] font-black tracking-[0.1em] text-[#1D4ED8]">
                   02 / PROGRAM
                 </div>
@@ -265,7 +265,7 @@ export const HomePage: React.FC = () => {
         <div className="swiss-container">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-3 py-12 lg:py-20 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24">
+              <div className="lg:sticky lg:top-28">
                 <div className="tabular-digits text-[12px] font-black tracking-[0.1em] text-[#1D4ED8]">
                   03 / SPEAKERS
                 </div>
@@ -307,7 +307,7 @@ export const HomePage: React.FC = () => {
         <div className="swiss-container">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-3 py-12 lg:py-20 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24">
+              <div className="lg:sticky lg:top-28">
                 <div className="tabular-digits text-[12px] font-black tracking-[0.1em] text-[#1D4ED8]">
                   {REGISTRATION_INFO.sectionCode}
                 </div>
@@ -335,7 +335,7 @@ export const HomePage: React.FC = () => {
         <div className="swiss-container">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-3 py-12 lg:py-20 lg:pr-8 lg:border-r lg:border-[#DCE3EE]">
-              <div className="lg:sticky lg:top-24">
+              <div className="lg:sticky lg:top-28">
                 <div className="tabular-digits text-[12px] font-black tracking-[0.1em] text-[#1D4ED8]">
                   05 / FAQ
                 </div>

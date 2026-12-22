@@ -49,6 +49,11 @@ export const SpeakersPage: React.FC = () => {
                           <img
                             src={avatarSrc}
                             alt={`${speaker.name} 頭像`}
+                            style={
+                              speaker.avatarPosition
+                                ? { objectPosition: speaker.avatarPosition }
+                                : undefined
+                            }
                             className="w-full h-full object-cover object-top"
                           />
                         ) : (

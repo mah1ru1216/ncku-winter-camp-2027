@@ -88,6 +88,8 @@ export interface SpeakerProfile {
   highlight: SpeakerHighlight;
   /** 填入真實 1:1 頭像路徑（例如 'images/speaker-01.png'）；留空則顯示 1:1 素淨預留框 */
   avatarUrl: string;
+  /** 可選：微調頭像裁切對齊點（預設為 'top'，例如 '50% 35%'） */
+  avatarPosition?: string;
 }
 
 export interface SessionLecturer {
@@ -414,6 +416,7 @@ export const SPEAKERS: SpeakerProfile[] = [
       },
     },
     avatarUrl: 'images/speaker-04.png',
+    avatarPosition: '50% 35%',
   },
   {
     id: 'speaker-05',

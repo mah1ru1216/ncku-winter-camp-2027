@@ -85,8 +85,8 @@ export const ProgramPage: React.FC = () => {
                 </div>
 
                 {/* 報到與餐食重點摘要帳冊 */}
-                <div className="border-t border-[#DCE3EE] pt-6 divide-y divide-[#DCE3EE]">
-                  <div className="pb-5">
+                <div className="border border-[#DCE3EE] rounded-[4px] bg-[#F7F8FA] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 divide-y sm:divide-y-0 sm:divide-x lg:divide-x-0 lg:divide-y divide-[#DCE3EE]">
+                  <div className="p-5">
                     <div className="tabular-digits text-[11px] font-bold tracking-[0.08em] text-[#1D4ED8]">
                       DAY 01–02 CHECK-IN
                     </div>
@@ -98,7 +98,7 @@ export const ProgramPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="py-5">
+                  <div className="p-5">
                     <div className="tabular-digits text-[11px] font-bold tracking-[0.08em] text-[#1D4ED8]">
                       DAY 03 CHECK-IN
                     </div>
@@ -107,18 +107,6 @@ export const ProgramPage: React.FC = () => {
                     </div>
                     <p className="text-[13px] text-[#5B677A] leading-[1.75] mt-1.5">
                       第三天進行分組報告與總結頒獎，活動於 12:00 結束，不提供午餐。
-                    </p>
-                  </div>
-
-                  <div className="pt-5">
-                    <div className="tabular-digits text-[11px] font-bold tracking-[0.08em] text-[#5B677A]">
-                      BROCHURE / PDF
-                    </div>
-                    <div className="text-[14.5px] font-bold text-[#0B1220] mt-1">
-                      [ 預留：行前手冊 PDF 下載 ]
-                    </div>
-                    <p className="text-[13px] text-[#5B677A] leading-[1.75] mt-1.5">
-                      正式行前手冊與教室平面圖將於錄取公告後提供下載。
                     </p>
                   </div>
                 </div>

@@ -107,6 +107,14 @@
   -webkit-mask-image: radial-gradient(ellipse 80% 85% at 72% 45%, #000000 35%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
 }
 
+/* 深海軍藍報名面板內極淡工程方格底紋（40px × 40px、rgba(255, 255, 255, 0.045)） */
+.navy-engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
 /* 瑞士網格標準容器（上限 1280px，保有寬裕呼吸感） */
 .swiss-container {
   width: 100%;

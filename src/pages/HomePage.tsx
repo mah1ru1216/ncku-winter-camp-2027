@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HeroCarouselLightbox } from '../components/HeroCarouselLightbox';
+import { RegistrationShowcase } from '../components/RegistrationShowcase';
 import { ScheduleAccordion } from '../components/ScheduleAccordion';
 import { SpeakerCard } from '../components/SpeakerCard';
 import {
@@ -8,7 +9,6 @@ import {
   FAQ_ITEMS,
   KEY_FACTS,
   PERSPECTIVES,
-  REGISTRATION_INFO,
   SITE_META,
   SPEAKERS,
 } from '../data/campData';
@@ -280,65 +280,13 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. 04 / REGISTRATION — 報名資訊大區塊（實色深海軍藍 #1E3A8A 重點面板、純白文字、純白反轉按鈕連往正式 Google 表單） */}
+      {/* 6. 04 / REGISTRATION — 三層結構報名資訊與統一線上表單 */}
       <section id="registration" className="w-full bg-[#FFFFFF] border-b border-[#E2E8F0]">
         <div className="swiss-container py-16 sm:py-24">
-          <div className="bg-[#1E3A8A] text-[#FFFFFF] rounded-[12px] p-6 sm:p-10 lg:p-12">
-            <div className="pb-8 border-b border-white/[0.22]">
-              <div className="tabular-digits text-[12px] font-medium tracking-[0.08em] text-white/80">
-                <span className="text-[#FFFFFF] font-bold">04</span> / REGISTRATION
-              </div>
-              <h2 className="text-[28px] sm:text-[36px] font-bold text-[#FFFFFF] tracking-[-0.02em] mt-2.5 leading-tight">
-                {REGISTRATION_INFO.statusHeadline}
-              </h2>
-            </div>
-
-            <div className="pt-8 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-              {/* 左欄：高中生 */}
-              <div className="flex flex-col justify-between">
-                <div>
-                  <div className="flex items-baseline justify-between gap-3 mb-3">
-                    <h3 className="text-[20px] sm:text-[22px] font-bold text-[#FFFFFF]">
-                      {REGISTRATION_INFO.student.title}
-                    </h3>
-                    <span className="tabular-digits text-[13px] text-[#EFF6FF] font-bold">
-                      {REGISTRATION_INFO.student.feeLabel}
-                    </span>
-                  </div>
-                  <p className="text-[15px] text-white/90 leading-[1.8]">
-                    {REGISTRATION_INFO.student.description}
-                  </p>
-                </div>
-
-                <div className="mt-7">
-                  <a
-                    href={REGISTRATION_INFO.studentFormUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    id="home-open-registration-form-btn"
-                    className="btn-navy-inverse"
-                  >
-                    <span>{REGISTRATION_INFO.student.ctaLabel}</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* 右欄：高中教師 */}
-              <div className="md:border-l md:border-white/[0.22] md:pl-12 flex flex-col justify-start">
-                <div className="flex items-baseline justify-between gap-3 mb-3">
-                  <h3 className="text-[20px] sm:text-[22px] font-bold text-[#FFFFFF]">
-                    {REGISTRATION_INFO.teacher.title}
-                  </h3>
-                  <span className="tabular-digits text-[13px] text-[#EFF6FF] font-bold">
-                    {REGISTRATION_INFO.teacher.feeLabel}
-                  </span>
-                </div>
-                <p className="text-[15px] text-white/90 leading-[1.8]">
-                  {REGISTRATION_INFO.teacher.description}
-                </p>
-              </div>
-            </div>
-          </div>
+          <RegistrationShowcase
+            showHeader={true}
+            ctaButtonId="home-open-registration-form-btn"
+          />
         </div>
       </section>
 

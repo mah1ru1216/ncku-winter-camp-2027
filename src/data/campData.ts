@@ -461,34 +461,63 @@ export const SESSION_LECTURERS: SessionLecturer[] = [
 ];
 
 export const REGISTRATION_INFO = {
-  statusHeadline: '報名日期待公告',
-  studentFormUrl: OFFICIAL_LINKS.registrationForm,
-  teacherFormUrl: '',
-  embedFormUrl: '',
-  student: {
-    title: '高中生',
-    feeLabel: 'NT$ 1,000 / 人',
-    description:
-      '每位學員新臺幣 1,000 元，包含第一天（2/1）及第二天（2/2）的午餐。第三天不提供午餐。報名分為兩階段。先填寫初步報名資料，錄取後再依通知補齊資料。報名期限待公告。',
-    ctaLabel: '開啟報名表單 ↗',
-    stages: [
-      {
-        step: 'STAGE 01',
-        title: '第一階段｜填寫初步報名資料',
-        detail: '線上填寫個人基本資料與參加動機，報名起訖日期將於本頁正式公告。',
-      },
-      {
-        step: 'STAGE 02',
-        title: '第二階段｜錄取通知與補齊資料',
-        detail: '經主辦單位審核通知錄取後，依信件說明於期限內完成繳費與家長同意書等資料補件。',
-      },
-    ],
-  },
-  teacher: {
-    title: '高中教師',
-    feeLabel: '免報名費',
-    description: '教師免報名費，可全程參加或選擇部分場次。報名方式將另行公布。',
-  },
+  sectionCode: '04 / REGISTRATION',
+  heading: '報名資訊與線上表單',
+  subtitle: '高中生與高中教師皆請填寫同一份線上報名表單完成報名，報名期限待公告。',
+  deadlineBadge: '報名期限：待公告',
+  formUrl: OFFICIAL_LINKS.registrationForm,
+  formPanelTitle: '高中生・高中教師 線上報名表單',
+  formPanelDescription:
+    '點擊按鈕前往 Google 表單填寫（新分頁開啟），送出前請確認已選擇正確身分別。',
+  formCtaLabel: '前往填寫報名表單',
+  tracks: [
+    {
+      id: 'student',
+      accentColor: '#1D4ED8',
+      label: '高中生',
+      metric: 'NT$ 1,000',
+      metricUnit: '每位學員',
+      rows: [
+        { label: '費用說明', value: '每位學員新臺幣 1,000 元' },
+        { label: '供餐資訊', value: '包含第一天（2/1）及第二天（2/2）午餐；第三天不提供午餐' },
+        {
+          label: '報名方式',
+          value: '報名分為兩階段：先填寫同一份線上報名表單（初步報名資料），錄取後再依通知補齊資料',
+        },
+        { label: '報名期限', value: '待公告' },
+      ],
+    },
+    {
+      id: 'teacher',
+      accentColor: '#1E3A8A',
+      label: '高中教師',
+      metric: '免費',
+      metricUnit: '免報名費',
+      rows: [
+        { label: '費用說明', value: '教師免報名費' },
+        { label: '參與方式', value: '可全程參加，或選擇部分場次參與' },
+        { label: '報名方式', value: '請與高中生填寫同一份線上報名表單，直接送出報名資訊' },
+        { label: '報名期限', value: '待公告' },
+      ],
+    },
+  ],
+  steps: [
+    {
+      code: '01',
+      title: '填寫線上表單',
+      detail: '高中生與高中教師統一由下方表單送出',
+    },
+    {
+      code: '02',
+      title: '通知與後續資料',
+      detail: '高中生錄取後依通知補齊資料；教師依所選場次確認',
+    },
+    {
+      code: '03',
+      title: '報到參與營隊',
+      detail: '2027.02.01 — 02.03 於成功大學舉辦',
+    },
+  ],
 };
 
 export const FAQ_ITEMS: FaqItem[] = [

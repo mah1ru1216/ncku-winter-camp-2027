@@ -92,9 +92,13 @@ export interface SpeakerProfile {
 
 export interface SessionLecturer {
   name: string;
+  title: string;
   affiliation: string;
+  bio: string;
   topic: string;
   sessionTime: string;
+  profileUrl: string;
+  avatarUrl: string;
 }
 
 export interface FaqItem {
@@ -446,9 +450,13 @@ export const SPEAKERS: SpeakerProfile[] = [
 export const SESSION_LECTURERS: SessionLecturer[] = [
   {
     name: '丁顥助理教授',
-    affiliation: '[ 所屬單位預留欄位 ]',
+    title: '工業與資訊管理學系助理教授',
+    affiliation: '國立成功大學｜工業與資訊管理學系',
+    bio: '專長於人工智慧、智慧節能減碳、物聯網與智慧醫療等跨域應用，致力於以AI技術推動淨零碳排與永續發展。',
     topic: 'AI 與資管入門簡介',
     sessionTime: '02.02（二）09:15–10:00',
+    profileUrl: 'https://iim.ncku.edu.tw/p/412-1138-31362.php?Lang=zh-tw',
+    avatarUrl: 'images/lecturer-ding.png',
   },
 ];
 

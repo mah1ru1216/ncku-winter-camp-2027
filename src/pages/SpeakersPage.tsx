@@ -178,33 +178,88 @@ export const SpeakersPage: React.FC = () => {
               課程場次引導師資
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {SESSION_LECTURERS.map((lecturer) => (
-                <div
-                  key={lecturer.name}
-                  className="p-5 sm:p-6 rounded-[6px] bg-[#F4F6F9] border border-[#E2E8F0] flex flex-col sm:flex-row gap-5 items-start"
-                >
-                  <div className="w-24 aspect-square shrink-0 rounded-[4px] bg-[#F1F5F9] border border-dashed border-[#94A3B8] flex items-center justify-center p-2 text-center">
-                    <span className="tabular-digits text-[10px] text-[#475569] leading-snug">
-                      [ 頭像預留 / 1:1 ]
-                    </span>
-                  </div>
-                  <div>
-                    <div className="tabular-digits text-[11px] font-semibold text-[#1D4ED8]">
-                      {lecturer.sessionTime}
+            <div className="border-t border-b border-[#E2E8F0] divide-y divide-[#E2E8F0]">
+              {SESSION_LECTURERS.map((lecturer) => {
+                const lecturerAvatarSrc = resolveAssetUrl(lecturer.avatarUrl);
+                return (
+                  <article
+                    key={lecturer.name}
+                    className="py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-start"
+                  >
+                    {/* 左側 1:1 鎖定比例頭像框（object-cover object-top） */}
+                    <div className="sm:col-span-4 md:col-span-3 max-w-[200px] w-full">
+                      <div
+                        className={`w-full aspect-square rounded-[4px] bg-[#F1F5F9] overflow-hidden ${
+                          lecturerAvatarSrc
+                            ? 'border border-[#E2E8F0]'
+                            : 'border border-dashed border-[#94A3B8]'
+                        }`}
+                      >
+                        {lecturerAvatarSrc ? (
+                          <img
+                            src={lecturerAvatarSrc}
+                            alt={`${lecturer.name} 頭像`}
+                            className="w-full h-full object-cover object-top"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center p-2 text-center">
+                            <span className="tabular-digits text-[11px] text-[#475569]">
+                              [ 頭像預留 / 1:1 ]
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                    <h3 className="text-[18px] font-bold text-[#0F172A] mt-1">
-                      {lecturer.name}
-                    </h3>
-                    <div className="text-[13px] text-[#64748B] mt-0.5">
-                      {lecturer.affiliation}
+
+                    {/* 右側師資簡介與授課主題 */}
+                    <div className="sm:col-span-8 md:col-span-9">
+                      <div className="tabular-digits text-[11px] font-bold tracking-[0.08em] text-[#1D4ED8]">
+                        {lecturer.sessionTime}
+                      </div>
+                      <h3 className="text-[22px] sm:text-[24px] font-bold text-[#0F172A] mt-1">
+                        {lecturer.name}
+                      </h3>
+
+                      <div className="mt-2 space-y-0.5">
+                        <div className="text-[14px] font-medium text-[#334155]">
+                          {lecturer.title}
+                        </div>
+                        <div className="text-[14px] font-semibold text-[#0F172A]">
+                          {lecturer.affiliation}
+                        </div>
+                      </div>
+
+                      <p className="text-[15px] text-[#334155] leading-[1.85] mt-4">
+                        {lecturer.bio}
+                      </p>
+
+                      {lecturer.profileUrl && (
+                        <div className="mt-4">
+                          <a
+                            href={lecturer.profileUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            id="lecturer-ding-profile-link"
+                            className="btn-underline text-[14px]"
+                          >
+                            <span>教師資料</span>
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        </div>
+                      )}
+
+                      <div className="mt-5 p-4 sm:p-5 rounded-[6px] bg-[#F4F6F9] border border-[#E2E8F0]">
+                        <div className="tabular-digits text-[10px] font-bold tracking-[0.08em] text-[#1D4ED8] uppercase">
+                          LECTURE TOPIC · 營隊授課主題
+                        </div>
+                        <div className="text-[15px] font-semibold text-[#0F172A] mt-1">
+                          {lecturer.topic}
+                        </div>
+                      </div>
                     </div>
-                    <div className="text-[14px] text-[#334155] font-medium mt-2.5">
-                      授課主題：{lecturer.topic}
-                    </div>
-                  </div>
-                </div>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </section>
         )}

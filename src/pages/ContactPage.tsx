@@ -36,7 +36,7 @@ export const ContactPage: React.FC = () => {
         description="營隊官方信箱與 Instagram 聯絡管道、主辦與協辦單位連結，以及國立成功大學光復校區與管理學院動線地圖。"
       />
 
-      <div className="swiss-container py-12 sm:py-16">
+      <div className="swiss-container py-14 sm:py-20">
         {/* 平衡雙欄排版：左側聯絡與交通資訊（5/12）、右側矩形校區地圖（7/12），手機版上下堆疊 */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* 左欄（5/12）：收斂緊湊的聯絡資訊、主辦協辦與報到交通資訊 */}

@@ -3,7 +3,7 @@ import { FOOTER_INFO, SITE_META } from '../data/campData';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full bg-[#F8FAFC] border-t border-[#E2E8F0] mt-16 sm:mt-24">
+    <footer className="w-full bg-[#F8FAFC] border-t border-[#E2E8F0]">
       <div className="swiss-container py-12 sm:py-16">
         {/* 上半部：左欄主辦單位 ／ 右欄協辦單位 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 pb-10 border-b border-[#E2E8F0]">

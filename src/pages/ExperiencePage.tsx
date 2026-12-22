@@ -3,6 +3,27 @@ import { Link } from 'react-router-dom';
 import { SubpageHeader } from '../components/SubpageHeader';
 import { DAILY_OVERVIEW, PERSPECTIVES } from '../data/campData';
 
+const TRACK_FOCUS: Record<string, { badge: string; accent: string; points: { label: string; text: string }[] }> = {
+  students: {
+    badge: '高中生視角',
+    accent: '#1D4ED8',
+    points: [
+      { label: '核心體驗', text: '參與實驗博弈、社群傳播案例與供應鏈啤酒遊戲，從實際操作理解決策限制' },
+      { label: '團隊實作', text: '與小組成員分析資料、提出 AI 或運籌解法並上台簡報，獲得教授講評' },
+      { label: '科系探索', text: '從課程實作認識工業管理、資訊管理與交通管理科學的學習方向' },
+    ],
+  },
+  teachers: {
+    badge: '高中教師視角',
+    accent: '#1E3A8A',
+    points: [
+      { label: '課堂觀摩', text: '近距離觀察大學教授如何帶領決策互動遊戲與引導小組討論' },
+      { label: '教學素材', text: '蒐集可帶回高中教室運用的 AI 與運籌學案例、實驗問題與討論架構' },
+      { label: '升學輔導', text: '深入了解成功大學管理學院相關系所定位，協助學生探索升學選擇' },
+    ],
+  },
+};
+
 const CORE_MODULES = [
   {
     code: 'MODULE 01',
@@ -37,126 +58,158 @@ export const ExperiencePage: React.FC = () => {
         description="結合決策互動遊戲、案例分析與小組提案，從高中生與高中教師兩種視角認識 AI 與運籌學（Operations Research）。"
       />
 
-      <div className="swiss-container py-12 sm:py-16 space-y-14 sm:space-y-20">
-        {/* 雙視角平鋪區塊：高中生 #EFF6FF、高中教師 #F4F6F9 */}
-        <section>
-          <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
-            PERSPECTIVES · 兩種參與視角
+      {/* 雙視角對比卡片：底色 #FFFFFF */}
+      <section className="w-full bg-[#FFFFFF] border-b border-[#E2E8F0]">
+        <div className="swiss-container py-14 sm:py-20">
+          <div className="mb-8">
+            <div className="tabular-digits text-[12px] font-medium tracking-[0.08em] text-[#64748B]">
+              PERSPECTIVES · 兩種參與視角
+            </div>
+            <h2 className="heading-editorial text-[24px] sm:text-[30px] font-bold mt-2">
+              同一場遊戲，兩種學習視角
+            </h2>
           </div>
-          <h2 className="heading-editorial text-[24px] sm:text-[30px] font-bold mb-6">
-            同一場遊戲，兩種學習視角
-          </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             {PERSPECTIVES.map((item) => {
+              const focus = TRACK_FOCUS[item.id];
               const isStudent = item.id === 'students';
               return (
-                <div
+                <article
                   key={item.id}
-                  className={`p-6 sm:p-9 rounded-[6px] ${
-                    isStudent
-                      ? 'bg-[#EFF6FF] border border-[#DBEAFE]'
-                      : 'bg-[#F4F6F9] border border-[#E2E8F0]'
-                  }`}
+                  className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col"
                 >
                   <div
-                    className={`tabular-digits text-[11px] font-medium tracking-[0.08em] mb-2 ${
-                      isStudent ? 'text-[#1D4ED8]' : 'text-[#64748B]'
-                    }`}
-                  >
-                    {item.tag}
+                    aria-hidden="true"
+                    className="h-[4px] w-full shrink-0"
+                    style={{ backgroundColor: focus.accent }}
+                  />
+                  <div className="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div className="pb-4 border-b border-[#E2E8F0]">
+                      <span
+                        className={`inline-flex items-center px-2.5 py-1 rounded-[4px] text-[12px] font-bold tracking-[0.04em] ${
+                          isStudent
+                            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                            : 'bg-[#F1F5F9] text-[#1E3A8A]'
+                        }`}
+                      >
+                        {focus.badge}
+                      </span>
+                      <h3 className="text-[20px] sm:text-[22px] font-bold text-[#0F172A] mt-3">
+                        {item.title}
+                      </h3>
+                      <p className="text-[15px] text-[#334155] leading-[1.8] mt-2.5">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <dl className="divide-y divide-[#E2E8F0] mt-2 flex-1">
+                      {focus.points.map((pt) => (
+                        <div
+                          key={pt.label}
+                          className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline"
+                        >
+                          <dt className="sm:col-span-3 text-[13px] font-bold text-[#64748B]">
+                            {pt.label}
+                          </dt>
+                          <dd className="sm:col-span-9 text-[14px] text-[#334155] leading-[1.75] m-0">
+                            {pt.text}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
                   </div>
-                  <h3 className="text-[20px] font-bold text-[#0F172A]">{item.title}</h3>
-                  <p className="text-[15px] text-[#334155] leading-[1.8] mt-3">
-                    {item.description}
-                  </p>
-                </div>
+                </article>
               );
             })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 三大核心教學模組 */}
-        <section>
-          <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
-            CURRICULUM MODULES · 核心課程模組
-          </div>
-          <h2 className="heading-editorial text-[24px] sm:text-[30px] font-bold mb-6">
-            從互動實驗到真實決策問題
-          </h2>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 border border-[#E2E8F0] rounded-[6px] overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-[#E2E8F0] bg-[#FFFFFF]">
-            {CORE_MODULES.map((mod) => (
-              <div key={mod.code} className="p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between tabular-digits text-[11px] text-[#64748B] mb-3">
-                    <span className="text-[#1D4ED8] font-semibold">{mod.code}</span>
-                    <span>{mod.day}</span>
-                  </div>
-                  <h3 className="text-[18px] font-bold text-[#0F172A] leading-snug">
-                    {mod.title}
-                  </h3>
-                  <p className="text-[14.5px] text-[#334155] leading-[1.8] mt-3">
-                    {mod.summary}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 三天課程進行脈絡 */}
-        <section>
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+      {/* 三天課程路線圖卡片：底色 #F8FAFC */}
+      <section className="w-full bg-[#F8FAFC] border-b border-[#E2E8F0]">
+        <div className="swiss-container py-14 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <div className="tabular-digits text-[12px] tracking-[0.08em] text-[#64748B] mb-2">
-                DAILY PROGRESSION · 三日進程
+              <div className="tabular-digits text-[12px] font-medium tracking-[0.08em] text-[#64748B]">
+                DAILY ROADMAP · 三日學習路線
               </div>
-              <h2 className="heading-editorial text-[24px] sm:text-[30px] font-bold">
+              <h2 className="heading-editorial text-[24px] sm:text-[30px] font-bold mt-2">
                 三天的課程怎麼進行？
               </h2>
             </div>
             <Link to="/program" className="btn-underline text-[14px]">
-              對照詳細時段課表 ↗
+              <span>對照完整三日時間表</span>
+              <span aria-hidden="true">↗</span>
             </Link>
           </div>
 
-          <div className="bg-[#FFFFFF] border-t border-b border-[#E2E8F0] divide-y divide-[#E2E8F0]">
-            {DAILY_OVERVIEW.map((row) => (
-              <div
-                key={row.dateCode}
-                className="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline"
-              >
-                <div className="md:col-span-4">
-                  <div className="tabular-digits text-[11px] tracking-[0.08em] text-[#64748B] mb-1">
-                    {row.dateCode}
-                  </div>
-                  <div className="text-[17px] sm:text-[18px] font-bold text-[#0F172A]">
-                    {row.dayLabel}
-                  </div>
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="hidden md:block absolute top-[22px] left-8 right-8 h-[1px] bg-[#CBD5E1]"
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+              {DAILY_OVERVIEW.map((row, idx) => {
+                const datePart = row.dateCode.split('·')[1]?.trim() ?? '';
+                return (
+                  <article
+                    key={row.dateCode}
+                    className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-6 flex flex-col"
+                  >
+                    <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+                      <span className="tabular-digits inline-flex items-center px-2.5 py-1 rounded-[4px] bg-[#EFF6FF] border border-[#DBEAFE] text-[#1D4ED8] text-[12px] font-bold">
+                        Day 0{idx + 1}
+                      </span>
+                      <span className="tabular-digits text-[12px] font-medium text-[#64748B]">
+                        2027.{datePart}
+                      </span>
+                    </div>
+                    <h3 className="text-[18px] font-bold text-[#0F172A] mt-4 leading-snug">
+                      {row.dayLabel}
+                    </h3>
+                    <p className="text-[14.5px] text-[#334155] leading-[1.8] mt-2.5 flex-1">
+                      {row.description}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 核心教學模組：底色 #FFFFFF */}
+      <section className="w-full bg-[#FFFFFF]">
+        <div className="swiss-container py-14 sm:py-20">
+          <div className="mb-8">
+            <div className="tabular-digits text-[12px] font-medium tracking-[0.08em] text-[#64748B]">
+              CURRICULUM MODULES · 核心課程模組
+            </div>
+            <h2 className="heading-editorial text-[24px] sm:text-[30px] font-bold mt-2">
+              從互動實驗到真實決策問題
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 border border-[#E2E8F0] rounded-[8px] overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-[#E2E8F0] bg-[#FFFFFF]">
+            {CORE_MODULES.map((mod) => (
+              <div key={mod.code} className="p-6 sm:p-8 flex flex-col">
+                <div className="flex items-center justify-between tabular-digits text-[11px] text-[#64748B] mb-3">
+                  <span className="text-[#1D4ED8] font-bold">{mod.code}</span>
+                  <span>{mod.day}</span>
                 </div>
-                <div className="md:col-span-8 text-[15px] text-[#334155] leading-[1.8]">
-                  {row.description}
-                </div>
+                <h3 className="text-[18px] font-bold text-[#0F172A] leading-snug">
+                  {mod.title}
+                </h3>
+                <p className="text-[14.5px] text-[#334155] leading-[1.8] mt-3">
+                  {mod.summary}
+                </p>
               </div>
             ))}
           </div>
-        </section>
-
-        {/* 教學現場／示意圖表預留框（鎖定 16:9 比例，淺冷灰 #F1F5F9 + 1px 虛線 #94A3B8） */}
-        <section>
-          <div className="w-full aspect-[16/9] max-h-[420px] rounded-[8px] border border-[#E2E8F0] bg-[#F1F5F9] p-4 sm:p-6">
-            <div className="w-full h-full rounded-[4px] border border-dashed border-[#94A3B8] flex flex-col items-center justify-center text-center p-6">
-              <span className="tabular-digits text-[12px] sm:text-[13px] text-[#475569]">
-                [ 預留區：啤酒遊戲教具／課堂互動照片或課程架構圖 / 建議比例 16:9 ]
-              </span>
-              <span className="text-[13px] text-[#64748B] mt-2">
-                鎖定比例容器，日後可直接替換真實教學紀錄照片或視覺圖表
-              </span>
-            </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 };

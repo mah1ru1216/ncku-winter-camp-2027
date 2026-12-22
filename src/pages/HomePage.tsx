@@ -7,6 +7,7 @@ import { SpeakerCard } from '../components/SpeakerCard';
 import {
   DAILY_OVERVIEW,
   FAQ_ITEMS,
+  FOOTER_INFO,
   KEY_FACTS,
   PERSPECTIVES,
   SITE_META,
@@ -29,15 +30,13 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="bg-[#FFFFFF]">
-      {/* 1. Hero 主視覺區：極淡冷灰白 #F8FAFC + 40px 工程座標方格底紋（柔和遮罩淡出），桌機約 75vh 垂直置中 */}
+      {/* 1. Hero 主視覺區：極淡冷灰白 #F8FAFC + 40px 工程座標方格底紋 */}
       <section className="relative w-full bg-[#F8FAFC] overflow-hidden border-b border-[#E2E8F0]">
-        {/* 極淡工程座標方格底紋 */}
         <div
           aria-hidden="true"
           className="hero-engineering-grid pointer-events-none absolute inset-0"
         />
 
-        {/* 右上與右緣極淡工程座標十字記號（不干擾閱讀） */}
         <div
           aria-hidden="true"
           className="pointer-events-none select-none hidden lg:block absolute top-8 right-10 text-[#0F172A]/15 text-[18px] font-normal leading-none"
@@ -53,36 +52,26 @@ export const HomePage: React.FC = () => {
 
         <div className="relative z-10 swiss-container py-12 sm:py-16 lg:py-16 lg:min-h-[75vh] flex items-center">
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* 左側：強化視覺錨點與等高並排按鈕 */}
             <div className="lg:col-span-5">
-              {/* 小標：#EFF6FF 底色 + 左側 3px 實色 #1D4ED8 豎條 */}
               <div className="inline-flex items-center px-3 py-1.5 bg-[#EFF6FF] border-l-[3px] border-[#1D4ED8] text-[#1D4ED8] text-[12px] sm:text-[13px] font-bold tracking-[0.08em] tabular-digits uppercase">
                 {SITE_META.campCode}
               </div>
 
-              {/* 主標題：加大份量（桌機 56px–68px、字重 900、行高 1.1、字距 -0.03em） */}
               <h1 className="text-[46px] sm:text-[58px] lg:text-[62px] xl:text-[68px] font-black text-[#0F172A] leading-[1.1] tracking-[-0.03em] mt-5">
                 <span className="block">{SITE_META.titleLines[0]}</span>
                 <span className="block mt-1">{SITE_META.titleLines[1]}</span>
               </h1>
 
-              {/* 主標題與副標題之間的 48px × 3px 實色 #1D4ED8 短橫線錨點 */}
-              <div
-                aria-hidden="true"
-                className="w-[48px] h-[3px] bg-[#1D4ED8] my-6"
-              />
+              <div aria-hidden="true" className="w-[48px] h-[3px] bg-[#1D4ED8] my-6" />
 
-              {/* 副標題：字重 700，#1E293B */}
               <p className="text-[20px] sm:text-[22px] font-bold text-[#1E293B] tracking-[-0.01em] leading-snug">
                 {SITE_META.heroQuestion}
               </p>
 
-              {/* 內文：#334155，max-width 460px */}
               <p className="text-[15px] sm:text-[16px] text-[#334155] leading-[1.85] mt-3.5 max-w-[460px]">
                 {SITE_META.heroDescription}
               </p>
 
-              {/* 按鈕並排等高（6px 圓角、padding 14px 28px） */}
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
@@ -110,7 +99,6 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* 右側：雙層錯位取景框（4:3 鎖定比例） */}
             <div className="lg:col-span-7">
               <HeroCarouselLightbox />
             </div>
@@ -118,7 +106,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. 關鍵資訊橫幅：滿版實色深海軍藍 #1E3A8A，純白文字 #FFFFFF，欄間細白線 rgba(255,255,255,0.22) */}
+      {/* 2. 關鍵資訊橫幅：滿版實色深海軍藍 #1E3A8A */}
       <section aria-label="營隊關鍵資訊" className="w-full bg-[#1E3A8A] text-[#FFFFFF]">
         <div className="swiss-container px-0 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 lg:grid-cols-4">
@@ -146,7 +134,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. 01 / EXPERIENCE — 同一場遊戲，兩種學習視角 */}
+      {/* 3. 01 / EXPERIENCE — 底色 #FFFFFF */}
       <section id="experience" className="w-full bg-[#FFFFFF] border-b border-[#E2E8F0]">
         <div className="swiss-container py-16 sm:py-24">
           <div className="mb-10 sm:mb-12">
@@ -158,69 +146,100 @@ export const HomePage: React.FC = () => {
             </h2>
           </div>
 
-          {/* 兩張並排視角卡片：高中生極淡冰藍底 #EFF6FF（1px #DBEAFE 邊框）、高中教師極淺冷灰底 #F4F6F9（1px #E2E8F0 邊框） */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* 雙軌視角卡片：#FFFFFF 底、1px #E2E8F0 邊框、8px 圓角、頂端 4px 實色重點條、1px 細線分隔內文 */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             {PERSPECTIVES.map((item) => {
               const isStudent = item.id === 'students';
               return (
-                <div
+                <article
                   key={item.id}
-                  className={`p-6 sm:p-9 rounded-[6px] ${
-                    isStudent
-                      ? 'bg-[#EFF6FF] border border-[#DBEAFE]'
-                      : 'bg-[#F4F6F9] border border-[#E2E8F0]'
-                  }`}
+                  className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] overflow-hidden flex flex-col"
                 >
                   <div
-                    className={`tabular-digits text-[11px] font-bold tracking-[0.08em] mb-2.5 ${
-                      isStudent ? 'text-[#1D4ED8]' : 'text-[#64748B]'
+                    aria-hidden="true"
+                    className={`h-[4px] w-full shrink-0 ${
+                      isStudent ? 'bg-[#1D4ED8]' : 'bg-[#1E3A8A]'
                     }`}
-                  >
-                    {item.tag}
+                  />
+                  <div className="p-6 sm:p-8 flex-1 flex flex-col">
+                    <div className="pb-4 border-b border-[#E2E8F0]">
+                      <span
+                        className={`inline-flex items-center px-2.5 py-1 rounded-[4px] text-[12px] font-bold tracking-[0.04em] ${
+                          isStudent
+                            ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                            : 'bg-[#F1F5F9] text-[#1E3A8A]'
+                        }`}
+                      >
+                        {isStudent ? '高中生視角' : '高中教師視角'}
+                      </span>
+                      <h3 className="text-[20px] sm:text-[22px] font-bold text-[#0F172A] tracking-[-0.01em] mt-3">
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    <p className="text-[15px] text-[#334155] leading-[1.85] pt-4">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="text-[19px] sm:text-[21px] font-bold text-[#0F172A] tracking-[-0.01em]">
-                    {item.title}
-                  </h3>
-                  <p className="text-[15px] text-[#334155] leading-[1.8] mt-3.5">
-                    {item.description}
-                  </p>
-                </div>
+                </article>
               );
             })}
           </div>
 
-          {/* 下方接：三天的課程怎麼進行？（維持在白底上，以 1px #E2E8F0 上下細線分隔） */}
-          <div className="mt-14 sm:mt-20">
-            <h3 className="heading-editorial text-[20px] sm:text-[23px] font-bold mb-6">
-              三天的課程怎麼進行？
-            </h3>
+          {/* 三天的課程怎麼進行？：升級為桌機 3 欄並排進程卡片（頂部水平細線串連 Day 01–03） */}
+          <div className="mt-16 sm:mt-20">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <h3 className="heading-editorial text-[20px] sm:text-[24px] font-bold">
+                三天的課程怎麼進行？
+              </h3>
+              <Link to="/program" className="btn-underline text-[14px]">
+                <span>查看完整三日時間表</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
 
-            <div className="bg-[#FFFFFF] border-t border-b border-[#E2E8F0] divide-y divide-[#E2E8F0]">
-              {DAILY_OVERVIEW.map((row) => (
-                <div
-                  key={row.dateCode}
-                  className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline"
-                >
-                  <div className="md:col-span-4">
-                    <div className="tabular-digits text-[11px] font-medium tracking-[0.08em] text-[#64748B] mb-1">
-                      {row.dateCode}
-                    </div>
-                    <div className="text-[17px] sm:text-[18px] font-bold text-[#0F172A]">
-                      {row.dayLabel}
-                    </div>
-                  </div>
-                  <div className="md:col-span-8 text-[15px] text-[#334155] leading-[1.8]">
-                    {row.description}
-                  </div>
-                </div>
-              ))}
+            <div className="relative">
+              {/* 桌機頂部水平串連細線 */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block absolute top-[22px] left-8 right-8 h-[1px] bg-[#CBD5E1]"
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+                {DAILY_OVERVIEW.map((row, idx) => {
+                  const dayNum = `Day 0${idx + 1}`;
+                  const datePart = row.dateCode.split('·')[1]?.trim() ?? '';
+                  return (
+                    <article
+                      key={row.dateCode}
+                      className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-6 flex flex-col"
+                    >
+                      <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+                        <span className="tabular-digits inline-flex items-center px-2.5 py-1 rounded-[4px] bg-[#EFF6FF] border border-[#DBEAFE] text-[#1D4ED8] text-[12px] font-bold tracking-[0.04em]">
+                          {dayNum}
+                        </span>
+                        <span className="tabular-digits text-[12px] font-medium text-[#64748B]">
+                          2027.{datePart}
+                        </span>
+                      </div>
+
+                      <h4 className="text-[17px] sm:text-[18px] font-bold text-[#0F172A] mt-4 leading-snug">
+                        {row.dayLabel}
+                      </h4>
+                      <p className="text-[14.5px] text-[#334155] leading-[1.8] mt-2.5 flex-1">
+                        {row.description}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. 02 / PROGRAM — 從決策遊戲到成果發表（手風琴折疊課表） */}
-      <section id="program" className="w-full bg-[#FFFFFF] border-b border-[#E2E8F0] scroll-mt-16">
+      {/* 4. 02 / PROGRAM — 底色 #F8FAFC */}
+      <section id="program" className="w-full bg-[#F8FAFC] border-b border-[#E2E8F0] scroll-mt-16">
         <div className="swiss-container py-16 sm:py-24">
           <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
@@ -245,7 +264,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. 03 / SPEAKERS — 認識五位主講者（桌機單排 5 欄等高網格，1:1 教授頭像） */}
+      {/* 5. 03 / SPEAKERS — 底色 #FFFFFF，3 + 2 置中對稱卡片網格 */}
       <section id="speakers" className="w-full bg-[#FFFFFF] border-b border-[#E2E8F0]">
         <div className="swiss-container py-16 sm:py-24">
           <div className="mb-10 sm:mb-12 flex flex-wrap items-end justify-between gap-4">
@@ -268,20 +287,24 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+          {/* 3 + 2 置中對稱卡片網格（桌機每列最多 3 張、第二列 2 張置中；平板 2 欄；手機 1 欄） */}
+          <div className="flex flex-wrap justify-center gap-6 items-stretch">
             {SPEAKERS.map((speaker, idx) => (
-              <SpeakerCard
+              <div
                 key={speaker.id}
-                speaker={speaker}
-                indexNumber={`0${idx + 1}`}
-              />
+                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] flex"
+              >
+                <div className="w-full">
+                  <SpeakerCard speaker={speaker} indexNumber={`0${idx + 1}`} />
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. 04 / REGISTRATION — 三層結構報名資訊與統一線上表單 */}
-      <section id="registration" className="w-full bg-[#FFFFFF] border-b border-[#E2E8F0]">
+      {/* 6. 04 / REGISTRATION — 底色 #F8FAFC，三層結構報名資訊與統一線上表單 */}
+      <section id="registration" className="w-full bg-[#F8FAFC] border-b border-[#E2E8F0]">
         <div className="swiss-container py-16 sm:py-24">
           <RegistrationShowcase
             showHeader={true}
@@ -290,10 +313,10 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 7. 05 / FAQ — 常見問題（白底配 1px #E2E8F0 細線手風琴，展開中的問題標題變為 #1D4ED8） */}
+      {/* 7. 05 / FAQ — 底色 #FFFFFF，編輯風不對稱雙欄（左 4/12、右 8/12） */}
       <section id="faq" className="w-full bg-[#FFFFFF]">
-        <div className="swiss-container pt-16 pb-8 sm:pt-24 sm:pb-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="swiss-container py-16 sm:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-4">
               <div className="tabular-digits text-[12px] font-medium tracking-[0.08em] text-[#64748B]">
                 <span className="text-[#1D4ED8] font-bold">05</span> / FAQ
@@ -301,8 +324,24 @@ export const HomePage: React.FC = () => {
               <h2 className="heading-editorial text-[26px] sm:text-[34px] font-bold mt-2.5 leading-tight">
                 常見問題
               </h2>
-              <p className="text-[14px] text-[#64748B] leading-relaxed mt-3">
-                彙整報名前最常詢問的餐食、住宿與報到資訊。若有其他疑問，歡迎前往聯絡我們分頁查詢。
+              <p className="text-[14.5px] text-[#475569] leading-[1.8] mt-3">
+                其他問題歡迎透過
+                <a
+                  href={FOOTER_INFO.contact.emailHref}
+                  className="text-[#1D4ED8] hover:text-[#1E3A8A] underline underline-offset-4 mx-1 font-medium"
+                >
+                  信箱
+                </a>
+                或
+                <a
+                  href={FOOTER_INFO.contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#1D4ED8] hover:text-[#1E3A8A] underline underline-offset-4 mx-1 font-medium"
+                >
+                  Instagram
+                </a>
+                聯繫。
               </p>
             </div>
 
@@ -340,7 +379,7 @@ export const HomePage: React.FC = () => {
                           </span>
                         </div>
                         <span
-                          className={`text-[16px] font-bold shrink-0 transition-colors ${
+                          className={`text-[18px] font-bold shrink-0 transition-colors ${
                             isOpen
                               ? 'text-[#1D4ED8]'
                               : 'text-[#64748B] group-hover:text-[#1D4ED8]'

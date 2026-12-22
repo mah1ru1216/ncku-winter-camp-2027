@@ -140,7 +140,7 @@ export const Archive2026Page: React.FC = () => {
         description="透過課程介紹影片與上屆活動紀錄，快速了解 AI 運籌世代營的學習內容與現場氛圍。"
       />
 
-      <div className="swiss-container py-12 sm:py-16 space-y-14 sm:space-y-16">
+      <div className="swiss-container py-14 sm:py-20 space-y-14 sm:space-y-16">
         {/* 1. 上方：嵌入式影片區塊（完整保留） */}
         <section id="course-videos">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
@@ -184,7 +184,7 @@ export const Archive2026Page: React.FC = () => {
             {ARCHIVE_2026_PHOTOS.map((photo) => (
               <div
                 key={photo.id}
-                className="w-full aspect-[4/3] rounded-[6px] bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden"
+                className="w-full aspect-[4/3] rounded-[8px] bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden"
               >
                 <img
                   src={resolveAssetUrl(photo.imageUrl)}

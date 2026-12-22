@@ -10,10 +10,10 @@ export const SpeakerCard: React.FC<SpeakerCardProps> = ({ speaker, indexNumber }
   const avatarSrc = resolveAssetUrl(speaker.avatarUrl);
 
   return (
-    <article className="flex flex-col h-full bg-[#FFFFFF] border border-[#E2E8F0] rounded-[6px] p-3.5">
-      {/* 1:1 正方形微圓角 (4px) 教授頭像框：鎖定 aspect-ratio: 1/1，object-cover object-top */}
+    <article className="flex flex-col h-full bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-5">
+      {/* 1:1 正方形微圓角 (6px) 教授頭像框：鎖定 aspect-ratio: 1/1，object-cover object-top */}
       <div
-        className={`w-full aspect-square rounded-[4px] bg-[#F1F5F9] overflow-hidden relative ${
+        className={`w-full aspect-square rounded-[6px] bg-[#F1F5F9] overflow-hidden relative ${
           avatarSrc
             ? 'border border-[#E2E8F0]'
             : 'border border-dashed border-[#94A3B8]'
@@ -46,26 +46,34 @@ export const SpeakerCard: React.FC<SpeakerCardProps> = ({ speaker, indexNumber }
       </div>
 
       {/* 頭像下方乾淨左對齊資訊區 */}
-      <div className="pt-4 flex-1 flex flex-col text-left">
-        <h3 className="text-[17px] font-bold text-[#0F172A] tracking-[-0.01em] leading-snug">
-          {speaker.name}
-        </h3>
-        <p className="text-[12.5px] text-[#64748B] mt-1 leading-normal">
-          {speaker.affiliation}
-        </p>
+      <div className="pt-4 flex-1 flex flex-col justify-between text-left">
+        <div>
+          <div className="flex items-baseline justify-between gap-2">
+            <h3 className="text-[18px] font-bold text-[#0F172A] tracking-[-0.01em] leading-snug">
+              {speaker.name}
+            </h3>
+            <span className="tabular-digits text-[11px] font-bold text-[#64748B] shrink-0">
+              {indexNumber}
+            </span>
+          </div>
 
-        <div className="border-t border-[#E2E8F0] my-3" />
+          <p className="text-[13px] font-medium text-[#64748B] mt-1 leading-relaxed">
+            {speaker.affiliation}
+          </p>
 
-        <div className="tabular-digits text-[10px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase">
-          TOPIC · 演講主題
+          <div className="border-t border-[#E2E8F0] my-3.5" />
+
+          <div className="tabular-digits text-[11px] font-bold tracking-[0.06em] text-[#1D4ED8] uppercase">
+            演講主題
+          </div>
+          <p className="text-[14px] font-semibold text-[#0F172A] mt-1 leading-relaxed">
+            {speaker.topic}
+          </p>
+
+          <p className="text-[13.5px] text-[#475569] mt-2.5 leading-[1.75] line-clamp-3">
+            {speaker.shortBio}
+          </p>
         </div>
-        <p className="text-[13.5px] font-semibold text-[#0F172A] mt-1 leading-relaxed">
-          {speaker.topic}
-        </p>
-
-        <p className="text-[12.5px] text-[#475569] mt-2.5 leading-relaxed">
-          {speaker.shortBio}
-        </p>
       </div>
     </article>
   );

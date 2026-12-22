@@ -7,6 +7,17 @@ import { SCHEDULE_DAYS } from '../data/campData';
 export const ProgramPage: React.FC = () => {
   const [selectedDayId, setSelectedDayId] = useState<string | null>(null);
 
+  const handleSelectDay = (dayId: string | null) => {
+    setSelectedDayId(dayId);
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  };
+
   return (
     <div className="bg-[#FFFFFF]">
       <SubpageHeader
@@ -37,7 +48,7 @@ export const ProgramPage: React.FC = () => {
                       role="tab"
                       id="program-tab-all"
                       aria-selected={selectedDayId === null}
-                      onClick={() => setSelectedDayId(null)}
+                      onClick={() => handleSelectDay(null)}
                       className={`tabular-digits min-h-[44px] px-4 py-2.5 rounded-[4px] text-[13.5px] font-bold border text-left flex items-center justify-between transition-colors cursor-pointer ${
                         selectedDayId === null
                           ? 'bg-[#0F296B] border-[#0F296B] text-[#FFFFFF]'
@@ -57,7 +68,7 @@ export const ProgramPage: React.FC = () => {
                           role="tab"
                           id={`program-tab-${day.id}`}
                           aria-selected={isSelected}
-                          onClick={() => setSelectedDayId(day.id)}
+                          onClick={() => handleSelectDay(day.id)}
                           className={`tabular-digits min-h-[44px] px-4 py-2.5 rounded-[4px] text-[13.5px] font-bold border text-left flex items-center justify-between transition-colors cursor-pointer ${
                             isSelected
                               ? 'bg-[#0F296B] border-[#0F296B] text-[#FFFFFF]'

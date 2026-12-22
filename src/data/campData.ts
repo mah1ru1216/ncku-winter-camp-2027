@@ -62,14 +62,30 @@ export interface ScheduleDay {
   sessions: ScheduleSession[];
 }
 
+export interface SpeakerLink {
+  label: string;
+  url: string;
+}
+
+export interface SpeakerHighlight {
+  title: string;
+  content: string;
+  link: SpeakerLink;
+}
+
 export interface SpeakerProfile {
   id: string;
   code: string;
   name: string;
+  englishName: string;
+  titleLines: string[];
   affiliation: string;
   topic: string;
   shortBio: string;
   extendedNote: string;
+  email?: string;
+  profileLinks: SpeakerLink[];
+  highlight: SpeakerHighlight;
   /** 填入真實 1:1 頭像路徑（例如 'images/speaker-01.png'）；留空則顯示 1:1 素淨預留框 */
   avatarUrl: string;
 }
@@ -245,7 +261,7 @@ export const SCHEDULE_DAYS: ScheduleDay[] = [
       { time: '12:00–13:15', activity: '午餐（成功大學）', speakerOrVenue: '', isBreak: true },
       { time: '13:15–15:00', activity: '時空建築師：關鍵時刻', speakerOrVenue: '王逸琳主任' },
       { time: '15:00–15:30', activity: '休息與小組討論', speakerOrVenue: '助教', isBreak: true },
-      { time: '15:30–17:00', activity: '供應鏈介紹：啤酒遊戲（名稱暫定）', speakerOrVenue: '林珮君教授' },
+      { time: '15:30–17:00', activity: '供應鏈介紹：啤酒遊戲（名稱暫定）', speakerOrVenue: '林珮珺教授' },
     ],
   },
   {
@@ -269,50 +285,159 @@ export const SPEAKERS: SpeakerProfile[] = [
     id: 'speaker-01',
     code: 'SPEAKER 01',
     name: '何逸人特聘教授',
-    affiliation: '[ 職稱／所屬單位預留 ]',
+    englishName: 'Yi-Jen (Ian) Ho',
+    titleLines: [
+      'Broadway 分析學特聘教授',
+      'Broadway Distinguished Professor of Analytics',
+    ],
+    affiliation: 'Auburn University｜Harbert College of Business',
     topic: '演講主題待正式公告',
-    shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
-    extendedNote: '完整學經歷、研究領域與演講摘要將於正式簡章公布後更新於此區塊。',
+    shortBio:
+      '研究人工智慧、數位平台與社會之間的關係。他關注人們在網路平台上的互動，以及新科技如何改變使用者的行為。',
+    extendedNote: '完整演講主題與摘要將於正式公告後更新。',
+    email: 'ian.ho@auburn.edu',
+    profileLinks: [
+      {
+        label: '校方介紹',
+        url: 'https://harbert.auburn.edu/directory/ian-ho.html',
+      },
+    ],
+    highlight: {
+      title: '訪談摘述｜從商場遊戲到 AI 決策',
+      content:
+        '何逸人教授回憶，團隊曾在亞洲一座大型商場進行實驗，讓部分顧客玩集徽章、比排名的遊戲，另一些顧客則收到一般折價券。他們發現，遊戲更能讓顧客持續參與。隨著 AI 技術成熟，他開始追問另一個問題：演算法的建議能幫人做出更好的決定嗎？',
+      link: {
+        label: '奧本大學訪談',
+        url: 'https://harbert.auburn.edu/news/2026/08/leading-information-systems-scholar-ho-joins-harbert-faculty.html',
+      },
+    },
     avatarUrl: 'images/speaker-01.png',
   },
   {
     id: 'speaker-02',
     code: 'SPEAKER 02',
     name: '林雲峰講座教授',
-    affiliation: '[ 職稱／所屬單位預留 ]',
+    englishName: 'LIM Yun Fong',
+    titleLines: [
+      '李光前營運管理講座教授',
+      'Lee Kong Chian Professor of Operations Management',
+    ],
+    affiliation: 'Singapore Management University｜Lee Kong Chian School of Business',
     topic: '演講主題待正式公告',
-    shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
-    extendedNote: '完整學經歷、研究領域與演講摘要將於正式簡章公布後更新於此區塊。',
+    shortBio:
+      '研究營運管理、庫存與物流，探討零售商如何配置商品、安排配送，在需求變動時兼顧服務品質與成本。',
+    extendedNote: '完整演講主題與摘要將於正式公告後更新。',
+    email: 'yflim@smu.edu.sg',
+    profileLinks: [
+      {
+        label: '教師資料',
+        url: 'https://faculty.smu.edu.sg/profile/lim-yun-fong-1876',
+      },
+    ],
+    highlight: {
+      title: '訪談摘述｜從羽球場到倉庫',
+      content:
+        '林雲峰教授在馬來西亞的小鎮長大，曾代表家鄉所在的州參加全國羽球賽，兒時夢想是當職業球員。如今研究電商物流的他說，每次收到網購包裹，都更能體會倉庫人員和配送員在幕後付出的心力。',
+      link: {
+        label: '新加坡管理大學訪談',
+        url: 'https://masters.smu.edu.sg/programme/msc_in_management/community-stories/electricity_and_ethics_of_operations_management',
+      },
+    },
     avatarUrl: 'images/speaker-02.png',
   },
   {
     id: 'speaker-03',
     code: 'SPEAKER 03',
     name: '王逸琳教授兼系主任',
-    affiliation: '國立成功大學工業與資訊管理學系',
+    englishName: 'I-Lin Wang',
+    titleLines: ['工業與資訊管理學系教授兼系主任'],
+    affiliation: '國立成功大學｜工業與資訊管理學系',
     topic: '運籌學入門簡介 ／ 流量密碼戰 ／ 時空建築師：關鍵時刻',
-    shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
-    extendedNote: '帶領第一天「運籌學入門簡介」、「流量密碼戰：尋找引爆社群的關鍵」及第二天「時空建築師：關鍵時刻」主題課程。',
+    shortBio:
+      '研究最佳化演算法，應用領域涵蓋物流運輸、排程與調度。當時間與資源有限時，如何從許多可行方案中找出更好的安排，是這類研究的核心問題。',
+    extendedNote:
+      '帶領第一天「運籌學入門簡介」、「流量密碼戰：尋找引爆社群的關鍵」及第二天「時空建築師：關鍵時刻」主題課程。',
+    profileLinks: [
+      {
+        label: '教師資料',
+        url: 'https://iim.ncku.edu.tw/p/412-1138-20096.php?Lang=zh-tw',
+      },
+      {
+        label: '成功大學研究成果',
+        url: 'https://researchoutput.ncku.edu.tw/zh/persons/i-lin-wang/',
+      },
+    ],
+    highlight: {
+      title: '個人履歷摘述｜帶學生挑戰鐵路難題',
+      content:
+        '王逸琳教授是成大航太系學士，跨至作業研究/工業工程領域，曾在日本富士通研究所設計光纖網路的路由演算法，也在新加坡參與亞太空運物流研究。2010–2019十年間，他七度帶領剛入學的碩士生參加國際鐵路應用解題競賽，獲得七次獎項。',
+      link: {
+        label: 'INFORMS解題競賽',
+        url: 'https://news-secr.ncku.edu.tw/p/404-1037-200069.php',
+      },
+    },
     avatarUrl: 'images/speaker-03.png',
   },
   {
     id: 'speaker-04',
     code: 'SPEAKER 04',
-    name: '林珮君教授',
-    affiliation: '國立成功大學交通管理科學系',
+    name: '林珮珺教授',
+    englishName: 'Pei-Chun Lin',
+    titleLines: ['交通管理科學系專任教授'],
+    affiliation: '國立成功大學｜交通管理科學系',
     topic: '供應鏈介紹：啤酒遊戲（名稱暫定）',
-    shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
-    extendedNote: '帶領第二天下午「供應鏈介紹：啤酒遊戲（名稱暫定）」，引導學員體驗供應鏈長鞭效應與庫存訂貨決策。',
+    shortBio:
+      '專長為供應鏈管理與物流資訊系統，關注企業如何運用訂單、庫存和運輸資訊，協調從供應商到消費者之間的物流作業。',
+    extendedNote:
+      '帶領第二天下午「供應鏈介紹：啤酒遊戲（名稱暫定）」，引導學員體驗供應鏈長鞭效應與庫存訂貨決策。',
+    profileLinks: [
+      {
+        label: '系所師資',
+        url: 'https://tm.ncku.edu.tw/p/426-1172-5.php?Lang=zh-tw',
+      },
+      {
+        label: '研究成果',
+        url: 'https://radb.ncku.edu.tw/Personal_Report/profile.php?s=OTQwODAwNjthbGw7OzE7cGVyc29uYWxfcmVwb3J0X2Nzc18x',
+      },
+    ],
+    highlight: {
+      title: '研究案例｜碼頭搬遷會改變多少碳排放？',
+      content:
+        '林珮珺教授與研究團隊以高雄港為例，比較貨櫃碼頭搬遷前後，貨櫃船和拖車產生的排放。這項研究把海上航行和陸上運輸放在一起看，探討改變碼頭位置對環境的影響。',
+      link: {
+        label: '高雄港研究論文',
+        url: 'https://www.sciencedirect.com/science/article/pii/S2210539525001452',
+      },
+    },
     avatarUrl: 'images/speaker-04.png',
   },
   {
     id: 'speaker-05',
     code: 'SPEAKER 05',
     name: '林仁彥教授',
-    affiliation: '[ 職稱／所屬單位預留 ]',
+    englishName: 'Jen-Yen Lin',
+    titleLines: ['工業與資訊管理學系教授'],
+    affiliation: '國立成功大學｜工業與資訊管理學系',
     topic: '實驗博弈學：猜一猜平均值的 2/3',
-    shortBio: '[ 預留文字：講者研究領域與簡短介紹（約 1–2 行） ]',
-    extendedNote: '帶領第一天下午「實驗博弈學：猜一猜平均值的 2/3」，從互動實驗解析策略推論與群體決策行為。',
+    shortBio:
+      '研究供應鏈管理、排程與存貨系統，運用數學規劃與最佳化理論，分析何時補貨、如何安排生產順序等管理問題。',
+    extendedNote:
+      '帶領第一天下午「實驗博弈學：猜一猜平均值的 2/3」，從互動實驗解析策略推論與群體決策行為。',
+    profileLinks: [
+      {
+        label: '教師資料',
+        url: 'https://iim.ncku.edu.tw/p/412-1138-28911.php?Lang=zh-tw',
+      },
+    ],
+    highlight: {
+      title: '研究案例｜哪些客戶適合一起補貨？',
+      content:
+        '林仁彥教授與共同作者研究如何把配送分區和聯合補貨一起規劃。以多家門市為例，有些店距離近，卻在不同時間缺貨。安排補貨時，既要考慮哪些店分在同一區，也要決定哪些訂單適合一起送。',
+      link: {
+        label: '成功大學研究成果',
+        url: 'https://researchoutput.ncku.edu.tw/zh/persons/jen-yen-lin/',
+      },
+    },
     avatarUrl: 'images/speaker-05.jpg',
   },
 ];

@@ -11,11 +11,11 @@ export const SpeakersPage: React.FC = () => {
         code="04"
         englishTitle="SPEAKERS"
         title="主講者介紹"
-        description="認識帶領 2027 AI 運籌世代營的主講教授與專題課程師資。講者完整學經歷與演講摘要以正式公告為準。"
+        description="認識帶領 2027 AI 運籌世代營的主講教授與專題課程師資。講者演講安排以正式公告為準。"
       />
 
       <div className="swiss-container py-12 sm:py-16 space-y-16">
-        {/* 五位主講者詳細橫式條目 */}
+        {/* 五位主講者詳細橫式條目（沿用現有白底工程學術排版） */}
         <section>
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
@@ -38,7 +38,7 @@ export const SpeakersPage: React.FC = () => {
               return (
                 <article
                   key={speaker.id}
-                  className="py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-start"
+                  className="py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-start"
                 >
                   {/* 左側 1:1 鎖定比例頭像框（object-cover object-top） */}
                   <div className="sm:col-span-4 md:col-span-3 max-w-[220px] w-full">
@@ -72,33 +72,95 @@ export const SpeakersPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* 右側詳細履歷與講題預留區 */}
+                  {/* 右側完整履歷、信箱、連結、授課主題與訪談／研究案例摘述 */}
                   <div className="sm:col-span-8 md:col-span-9">
-                    <div className="tabular-digits text-[11px] font-semibold tracking-[0.08em] text-[#1D4ED8]">
+                    <div className="tabular-digits text-[11px] font-bold tracking-[0.08em] text-[#1D4ED8]">
                       {speaker.code}
                     </div>
-                    <h3 className="text-[22px] sm:text-[25px] font-bold text-[#0F172A] mt-1">
-                      {speaker.name}
-                    </h3>
-                    <div className="text-[14px] text-[#64748B] mt-1">
-                      {speaker.affiliation}
+
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1">
+                      <h3 className="text-[22px] sm:text-[26px] font-bold text-[#0F172A]">
+                        {speaker.name}
+                      </h3>
+                      <span className="text-[15px] sm:text-[16px] font-medium text-[#64748B]">
+                        {speaker.englishName}
+                      </span>
                     </div>
 
-                    <div className="mt-5 p-4 sm:p-5 rounded-[6px] bg-[#F4F6F9] border border-[#E2E8F0]">
-                      <div className="tabular-digits text-[10px] font-semibold tracking-[0.08em] text-[#1D4ED8] uppercase">
-                        LECTURE TOPIC · 演講／授課主題
+                    {/* 職稱與所屬單位 */}
+                    <div className="mt-2 space-y-0.5">
+                      {speaker.titleLines.map((line) => (
+                        <div key={line} className="text-[14px] font-medium text-[#334155]">
+                          {line}
+                        </div>
+                      ))}
+                      <div className="text-[14px] font-semibold text-[#0F172A] pt-0.5">
+                        {speaker.affiliation}
                       </div>
-                      <div className="text-[15px] sm:text-[16px] font-semibold text-[#0F172A] mt-1">
+                    </div>
+
+                    {/* 專業研究簡介 */}
+                    <p className="text-[15px] text-[#334155] leading-[1.85] mt-4">
+                      {speaker.shortBio}
+                    </p>
+
+                    {/* 信箱與外部教師資料連結 */}
+                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2.5">
+                      {speaker.email && (
+                        <a
+                          href={`mailto:${speaker.email}`}
+                          className="link-editorial text-[14px] font-medium"
+                        >
+                          {speaker.email}
+                        </a>
+                      )}
+                      {speaker.profileLinks.map((item) => (
+                        <a
+                          key={item.url}
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-underline text-[14px]"
+                        >
+                          <span>{item.label}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+
+                    {/* 訪談摘述／履歷摘述／研究案例卡片（白底工程學術風：#EFF6FF 冰藍點綴或 #F4F6F9 淺冷灰） */}
+                    <div className="mt-6 p-5 sm:p-6 rounded-[6px] bg-[#EFF6FF] border border-[#DBEAFE]">
+                      <div className="text-[16px] font-bold text-[#0F172A]">
+                        {speaker.highlight.title}
+                      </div>
+                      <p className="text-[14.5px] text-[#334155] leading-[1.85] mt-2.5">
+                        {speaker.highlight.content}
+                      </p>
+                      <div className="mt-3.5">
+                        <a
+                          href={speaker.highlight.link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[14px] font-bold text-[#1D4ED8] border-b border-[#1D4ED8] hover:text-[#1E3A8A] hover:border-[#1E3A8A] pb-0.5 transition-colors no-underline"
+                        >
+                          <span>{speaker.highlight.link.label}</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* 營隊授課主題條目 */}
+                    <div className="mt-4 p-4 sm:p-5 rounded-[6px] bg-[#F4F6F9] border border-[#E2E8F0]">
+                      <div className="tabular-digits text-[10px] font-bold tracking-[0.08em] text-[#1D4ED8] uppercase">
+                        LECTURE TOPIC · 營隊演講／授課主題
+                      </div>
+                      <div className="text-[15px] font-semibold text-[#0F172A] mt-1">
                         {speaker.topic}
                       </div>
-                      <p className="text-[13.5px] text-[#334155] leading-[1.75] mt-2">
+                      <p className="text-[13.5px] text-[#475569] leading-[1.75] mt-1.5">
                         {speaker.extendedNote}
                       </p>
                     </div>
-
-                    <p className="text-[14px] text-[#475569] leading-[1.8] mt-4">
-                      {speaker.shortBio}
-                    </p>
                   </div>
                 </article>
               );
